@@ -1,0 +1,13 @@
+[package]
+name = "separable-permutation-tools"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "knot-two-rounds"
+path = "two_rounds.rs"
+
+[[bin]]
+name = "knot-simple-reps"
+path = "simple_representatives.rs"

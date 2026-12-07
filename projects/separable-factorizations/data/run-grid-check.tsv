@@ -1,0 +1,12 @@
+length	tested	guaranteed_witnesses
+1	1	1
+2	2	2
+3	6	6
+4	24	24
+5	120	119
+6	720	642
+7	5040	3316
+8	40320	15408
+# passed 168 seeded sparse/inflated rectangles
+# 3x8 distinct capped extensions by 0, 1, 2 points: [1, 24, 300]
+# 4x5 distinct capped extensions by 0, 1, 2 points: [1, 20, 210]

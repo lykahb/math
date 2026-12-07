@@ -1,0 +1,7 @@
+name = "local-flips"
+defaultTargets = ["LocalFlips"]
+
+[[lean_lib]]
+name = "LocalFlips"
+srcDir = "lean"
+roots = ["Round", "RunGrid", "FourRuns", "Obstruction", "Deletion", "LocalClauses", "BoundaryCores", "BoundaryInflation", "BoundaryCounts", "OrdinaryCounts", "RunBox", "BoundaryPatterns", "PaperTheorems"]
