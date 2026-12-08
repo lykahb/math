@@ -1,0 +1,6 @@
+name = "two-factor-recognition"
+defaultTargets = ["ComponentGluing"]
+
+[[lean_lib]]
+name = "ComponentGluing"
+srcDir = "lean"

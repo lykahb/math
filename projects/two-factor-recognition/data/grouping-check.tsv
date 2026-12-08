@@ -1,0 +1,9 @@
+length	tree_target_pairs	feasible	infeasible
+1	1	1	0
+2	2	2	0
+3	18	18	0
+4	192	192	0
+5	2400	2400	0
+6	41760	41760	0
+# passed 100 seeded binary-tree checks of lengths 7–10
+# all 64 frontiers reject the recorded length-7 fixed-tree example

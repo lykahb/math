@@ -1,0 +1,1 @@
+../../separable-factorizations/code/verify_obstruction.py

@@ -1,0 +1,16 @@
+# Recognizing a product of two separable permutations in subexponential time
+
+The [working paper](preprint/recognition.pdf) gives the deterministic separator algorithm and a proof audit. Its central question is whether two independently solved components can put different letters in the same middle position. Section 2 proves the exact condition for combining the assignments. The project grew from the read-only knot-theory notes `research/planar-recognition.md`, `research/fixed-grouping.md`, and `tools/separator_search.py`.
+
+| Claim | Written proof | Other evidence or remaining question |
+| --- | --- | --- |
+| Named cuts can be pasted into two trees with one middle word | §§1–2, cut substitution and component gluing | [Lean](lean/ComponentGluing.lean) checks agreement of slot owners given cell support, and the union of component bijections. [Forced-cut oracle](code/check_gluing.py) tests the full decision on small prescribed spans. |
+| A yes-certificate has a balanced refinement using at most six times the planar separator size in tree-edge cuts | §3, including ordinary leaf pairs and tasks consisting entirely of holes | Balance uses original vertices with weight $2u+h-1$. The solver checks weights on each guessed partition. |
+| Deterministic recognition in subexponential time and polynomial space | §4, worst-case recurrence with failed guesses and suspended depth-first frames | General correctness and asymptotics have a paper proof. [Reference search](code/separator_search.py) returns a Boolean. Witness recovery is described in §4. |
+| Polynomial recognition with a supplied binary or ternary grouping | §5, endpoint join criterion and backtracking | [Implementation](code/grouping.py) returns a middle word. [Differential checks](data/grouping-check.tsv) compare with explicit frontiers. |
+| Length seven is the first failure for some fixed binary grouping | Explicit length-seven grouping and exhaustion below it in the reproduction guide | Finite computational result. |
+| Polynomial-time recognition with both groupings unrestricted, or a matching lower bound | Open here | The upper bound leaves the optimal running time unresolved. |
+
+The wider notes also propose a treewidth-table algorithm, grammar-intersection and incidence-treewidth consequences, and a smaller exponential cover by ternary groupings. The audited unrestricted proof uses the cut recursion directly. Those auxiliary arguments are outside this draft's proof audit.
+
+[Editable Typst source](preprint/recognition.typ) · [Reproduction and scope of formalization](preprint/README.md)
