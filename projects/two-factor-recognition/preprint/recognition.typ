@@ -1,7 +1,7 @@
 #import "../../../shared/preprint.typ": draft
 #show: draft.with("Recognizing a product of two separable permutations in subexponential time")
 
-*Theorem.* Given two orders on the same $n >= 1$ letters, we can decide deterministically whether they admit a common middle order in $2^(O(sqrt(n) log n))$ time and polynomial space. In one round, the input is the frontier of a full binary tree. Swapping the two children at selected internal nodes gives the output frontier. Rounds are reversible, so this question with the first order equal to the identity recognizes the product of two separable permutations.
+*Theorem.* Given two orders on the same $n >= 1$ letters, we can decide deterministically whether they admit a common middle order in $2^(O(sqrt(n) log n))$ time and polynomial space. In one round, the input is the frontier of a full binary tree. Swapping the two children at selected internal nodes gives the output frontier. Rounds are reversible, so this question with the first order equal to the identity recognizes the product of two separable permutations. Section 5 extends the algorithm to two fixed sets of bounded-arity block rules.
 
 = What must a recursive solution return?
 
@@ -48,6 +48,23 @@ The factor $N<=4n$ can be absorbed by increasing $C$. Along a path the sum of sq
 Stream candidate cuts and visit children one at a time. At a given weight, at most $O(sqrt(N))$ cut-enumeration frames are suspended on one path. Summing down the recursion gives $O(sqrt(n))$ such frames plus $O(log n)$ component calls. Each needs at most polynomial storage for interval endpoints, owner maps, components and loop state. Base-case assignments and the polynomial separability test also fit. A table of previously solved subproblems is unnecessary. The code returns a decision. To recover the word, keep the component assignments of the current successful guess and discard them on backtracking. Their disjoint domains total at most $n$ per guess.
 
 *Audit conclusion.* The two necessary qualifications in the proof are that a cut restricts a witness realizing that cut and that component independence uses the partition of absolute slots as well as the letter graph. With these qualifications, the separator, time and space arguments above close. The companion Lean lemma proves that component bijections glue once the two partitions are given. Correctness of the recursive search and its complexity have written proofs. Polynomial-time unrestricted recognition remains unresolved here.
+
+#pagebreak()
+= Factors with bounded-arity block rules
+
+Fix $d>=2$. A rule $sigma$ of arity $r$, with $2<=r<=d$, takes consecutive nonempty blocks $B_1, dots, B_r$ and outputs them in the order $B_(sigma(1)), dots, B_(sigma(r))$. A round over a rule set is a tree with single letters at its leaves and an allowed rule at each internal node. The two factors may have different rule sets. For example, the first factor can use the binary rules $12,21$, while the second also permits $2413$, sending $A B C D$ to $B D A C$.
+
+*Theorem (bounded arity).* For any two fixed such rule sets, membership in their product on $n$ letters is decidable deterministically in $2^(O(sqrt(n) log n))$ time and polynomial space. The hidden constant may depend on $d$.
+
+*Proof.* Search from both exterior orders toward the middle, using the inverse of each second-factor rule on the target side. For example, the inverse of $2413$ is $3142$. Every subtree still occupies one interval in each frontier. Replacing a subtree with a hole preserves every rule at a retained node, and grafting it back preserves the node's child order. Thus Lemma 1 applies. Lemma 2 uses only the letter and slot partitions. On a true branch the two trees can still be drawn on opposite sides of their common middle frontier.
+
+Give an ordinary leaf weight 1 and an internal node of arity $r$ weight $r-1$. For a task with $u$ ordinary letters and $h$ holes, its token tree has $u+h$ leaves. Counting child edges gives $sum_v (r_v-1)=u+h-1$ over its internal nodes. Omitting the symbolic leaves therefore gives task weight $2u+h-1$, computable from the spans. Initially the two trees have total weight $4n-2$. In a component of weight $N$, every vertex has positive integer weight, so there are at most $N$ vertices. The weighted separator theorem [1, Theorem 4] gives at most $sqrt(8N)$ vertices whose deletion leaves components of weight at most $(2N)/3$.
+
+Add the leaf mates and cut incident tree edges as in §3. Each of these vertices has degree at most $d+1$. Hence $2(d+1) ceil(sqrt(8N))$ cuts suffice. An isolated internal vertex weighs at most $d-1$ and a matched leaf pair weighs two. Both satisfy the balance bound for $N>2d$. For $N<=2d$, enumerate position assignments and the finitely many allowed trees on each task's tokens. There are at most $N+1$ tokens per task. This also checks tasks consisting entirely of holes.
+
+Keep the owner-cell test. Omit the separability test on the order of the holes, since four hole tokens at one node may exhibit an allowed $2413$ rule. The exact rule tests at the base cases and grafting enforce feasibility. The cut names, balance ratio and depth-first search of §4 now give the stated bounds. #h(1fr) $square$
+
+*Corollary (constraints on the middle order).* Each letter may have a list of allowed absolute slots and an integer cost for each allowed placement. For costs of polynomial bit length the same bounds suffice to minimize total cost or report infeasibility. Enforce the lists in the base assignments and charge each letter once. At a balanced guess, component optima add by Lemma 2. Take the least sum over feasible guesses. A globally optimal witness has a balanced refinement, so the recursion attains its cost.
 
 #pagebreak()
 = A supplied first grouping

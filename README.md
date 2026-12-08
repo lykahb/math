@@ -10,4 +10,6 @@ The Zenodo paper completes the manuscript previously titled *Obstructions and ru
 
 Each project keeps its proofs, manuscript, computational tools, and data together. The two working manuscripts use [shared Typst settings](shared/preprint.typ).
 
+Keep working notes and publication plans in the local, Git-ignored `research/` directory. Manuscripts and the artifacts needed to reproduce them belong under `projects/`.
+
 To rebuild the dated review supplement after typesetting the published paper, run `python3 projects/separable-factorizations/package_supplement.py` from this directory.

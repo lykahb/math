@@ -14,6 +14,10 @@ Read the [paper](recognition.pdf) alongside its [Typst source](recognition.typ).
 
 The audit found no remaining gap in these steps. On a cut, the two ordinary-letter counts sum to the old count and the new hole counts sum to the old count plus one. Substituting in $2u+h-1$ gives exact weight conservation. The implementation's cut budget is six times the integer square root of $8N$ plus six. When $8N$ is a square it permits six extra cuts beyond the stated sufficient budget. This changes neither balance nor the asymptotic bound. The direct solver also runs when the number of letters is bounded by a fixed constant, or all domains are singletons. Even a small letter set can have many holes, so the token-order test must still be polynomial. On singleton domains there is at most one assignment path. The command-line solver uses a fixed small-input Boolean shortcut through length 22. The tests below exercise the cut code directly. The recursive Python reference is subject to the interpreter's stack limit on large inputs.
 
+## Bounded-arity extension
+
+Section 5 proves the bound for two fixed sets of block permutations of arity at most $d$. The weighted version of the separator theorem applies to the same task weight. The generalized search uses the owner-cell test and checks the specified rules at its constant-weight base cases. It omits the separable-hole pruning in `compatible_cells`. The placement corollary minimizes the sum of the component costs. Both results have written proofs. The executable commands and tables below exercise the separable recognition and supplied-grouping algorithms.
+
 ## Formal and computational evidence
 
 ```sh
