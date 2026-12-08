@@ -1,9 +1,13 @@
 #import "../../../shared/preprint.typ": draft
 #show: draft.with("Recognizing a product of two separable permutations in subexponential time")
 
-*Theorem.* Given two orders on the same $n >= 1$ letters, we can decide deterministically whether they admit a common middle order in $2^(O(sqrt(n) log n))$ time and polynomial space. In one round, the input is the frontier of a full binary tree. Swapping the two children at selected internal nodes gives the output frontier. Rounds are reversible, so this question with the first order equal to the identity recognizes the product of two separable permutations. Section 5 extends the algorithm to two fixed sets of bounded-arity block rules.
+*Abstract.* We decide whether a length-$n$ permutation is a product of two separable permutations in deterministic $2^(O(sqrt(n) log n))$ time and polynomial space. A factorization gives two trees whose leaves share a middle order. Matching their leaves yields a planar graph with a balanced separator. We guess the corresponding cuts by specifying subtree intervals. Checking which letters and middle positions belong to each component lets us combine their solutions into one middle order. The bound also holds when each factor has its own fixed set of bounded-arity block rules.
 
 = What must a recursive solution return?
+
+In one round, swaps at selected nodes of a full binary tree rearrange its leaf word. A *common middle order* is a word reachable from each exterior order in one round. Reversibility gives the factorization problem when the first exterior order is the identity.
+
+*Theorem.* Given two orders on the same $n >= 1$ letters, we can decide deterministically whether they admit a common middle order in $2^(O(sqrt(n) log n))$ time and polynomial space.
 
 Fix absolute positions $0, dots, n-1$ in the unknown middle word. A subtree has a *span* consisting of an interval in its own outer order and a middle interval of the same size. A cut names the span at the child end of a tree edge. Removing several edges gives tasks. Each task stores its root span and its maximal detached spans, called holes. A hole has its own identity even when several holes have equal lengths. Holes are disjoint in each coordinate and their orders can differ.
 
@@ -15,9 +19,10 @@ A task $t$ owns the letters $L_t$ in its outer interval outside its holes, and t
 
 = Combining components into one middle order
 
-Start with both copies of every letter and both copies of every middle slot. On each side the free sets of the tasks partition the active letters and slots. Splitting a task preserves each partition. Use a bipartite graph on tasks, with an edge for every letter between its two owners. For tasks $i,j$ on opposite sides write $L_(i j)=L_i inter L_j$ and $P_(i j)=P_i inter P_j$. A common assignment must restrict to a bijection between each such pair of cells. Reject a guess with unequal cell sizes.
+Start with both copies of every letter and both copies of every middle slot. On each side the free sets of the tasks partition the active letters and slots. Splitting a task preserves each partition. Use a bipartite graph on tasks, with an edge for every letter between its two owners.
 
-#pagebreak()
+For tasks $i,j$ on opposite sides write $L_(i j)=L_i inter L_j$ and $P_(i j)=P_i inter P_j$. A common assignment must restrict to a bijection between each such pair of cells. Reject a guess with unequal cell sizes.
+
 *Lemma 2 (component gluing).* After this test, the refined tasks have a simultaneous solution if and only if every component of the letter graph has a solution using absolute slots and satisfying all its token-order tests.
 
 *Proof.* Each letter has one owner on each side. Its edge assigns it to a unique component. Each slot also has one owner on each side. Its cell is nonempty, so the same owner pair shares some letter by the test. The slot thus belongs to one component, with the same component on both sides. This partitions the active letters and the active slots, including at subsequent recursive calls. A component solution uses the same value for both copies of each letter. On either side its tasks are bijective onto disjoint free sets, whose union is the entire component slot set. Thus the component map is a bijection. Taking the union of these bijections gives one value per letter, uses every active position once, and leaves all token orders valid. Conversely restrict any simultaneous solution to obtain the component solutions. A task with only holes forms an isolated component with an empty assignment, but must still pass its token-order test. #h(1fr) $square$
