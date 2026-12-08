@@ -1,7 +1,7 @@
 #import "../../../shared/preprint.typ": draft
 #show: draft.with("Recognizing a product of two separable permutations in subexponential time")
 
-*Abstract.* We decide whether a length-$n$ permutation is a product of two separable permutations in deterministic $2^(O(sqrt(n) log n))$ time and polynomial space. A factorization gives two trees whose leaves share a middle order. Matching their leaves yields a planar graph with a balanced separator. We guess the corresponding cuts by specifying subtree intervals. Checking which letters and middle positions belong to each component lets us combine their solutions into one middle order. The bound also holds when each factor has its own fixed set of bounded-arity block rules.
+*Abstract.* We decide whether a length-$n$ permutation is a product of two separable permutations in deterministic $2^(O(sqrt(n) log n))$ time and polynomial space. Direct enumeration tries $2^(Theta(n))$ possible first factors in the worst case. Matching the leaves of two factor trees in their common middle order yields a planar graph. We guess balanced cuts by their subtree intervals. Tracking each component’s letters and middle positions lets us assemble independent solutions into one middle order. The bound extends to two fixed sets of bounded-arity block rules.
 
 = What must a recursive solution return?
 
@@ -80,6 +80,14 @@ For each target interval store the attainable ordered pairs of endpoints of its 
 
 The clades are intervals in the first order. Target prefix counts for each clade identify which meet both children, so their intersection takes $O(n)$ time per split. Filtering pairs and taking the product of exposed endpoints costs $O(n^2)$ per split. The $O(n^3)$ splits give $O(n^5)$ time, and at most $O(n^4)$ endpoint records with constant-size backpointers suffice. Reading the pointers recovers a witness. These bounds assume a supplied grouping. Unrestricted recognition above enumerates separators of two unknown trees.
 
+*Comparison with prior work.* Choosing the first factor determines the second, whose separability can be tested in polynomial time. There are $S_(n-1)$ choices for the first factor, where $S_k$ is the large Schröder number [2], with exponential growth constant $3+2 sqrt(2)$. Bonnet et al. [3] give a linear-time factorization for permutations avoiding a fixed pattern. Their factor bound depends on that pattern. Here the input is arbitrary and the question is whether two factors suffice.
+
 *Finite checks.* For each of the 24 targets of length four, the whole-middle oracle enumerates all middle permutations, discarding either forbidden relative pattern 2413 or 3142 on either side. It tests whether each prescribed outer interval lands exactly on its prescribed middle span. For laminar guesses these tests suffice. Restricting a separable word inside a block gives a separable word, and keeping one representative per block gives a separable quotient. Grafting realizes every prescribed block. Across all 29 possible proper cuts per side, the oracle agrees with the search on 10,980 feasible and 9,204 infeasible guesses. A five-cut configuration with nesting and two hole-only roots agrees on four feasible and twenty infeasible targets. The reproduction guide includes a separate seeded recursion audit and checks for the supplied-grouping algorithm.
 
-*Reference.* [1] R. J. Lipton and R. E. Tarjan, “A separator theorem for planar graphs,” SIAM Journal on Applied Mathematics 36 (1979), 177–189. #link("https://doi.org/10.1137/0136016")[doi:10.1137/0136016].
+*References.*
+
+[1] R. J. Lipton and R. E. Tarjan, “A separator theorem for planar graphs,” SIAM Journal on Applied Mathematics 36 (1979), 177–189. #link("https://doi.org/10.1137/0136016")[doi:10.1137/0136016].
+
+[2] J. West, #link("https://www.sciencedirect.com/science/article/pii/0012365X94000671")[Generating trees and the Catalan and Schröder numbers], Discrete Mathematics 146 (1995), 247–262.
+
+[3] É. Bonnet, R. Bourneuf, C. Geniet and S. Thomassé, #link("https://arxiv.org/abs/2308.02981")[Factoring pattern-free permutations into separable ones], arXiv:2308.02981.
