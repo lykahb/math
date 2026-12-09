@@ -2,6 +2,8 @@
 
 Read the [paper](recognition.pdf) alongside its [Typst source](recognition.typ). All commands below start in `projects/two-factor-recognition/`. The scripts require Python 3.10 or newer. The project-relative symlink in `code/` reuses the Boolean solver, separability predicate and witness checker from the published sibling project. The standalone Zenodo ZIP includes the verifier as a regular file.
 
+The reserved Zenodo DOI for this manuscript and supplement is [10.5281/zenodo.25023175](https://doi.org/10.5281/zenodo.25023175).
+
 ## What was audited
 
 | Step | Obligation and resolution | Where to inspect |

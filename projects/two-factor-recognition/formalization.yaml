@@ -21,6 +21,7 @@ sources:
 - title: Recognizing a product of two separable permutations in subexponential time
   authors:
   - Borys Lykakh
+  id: doi:10.5281/zenodo.25023175
   location: preprint/recognition.pdf, §§2–4
   relationship: formalizes
   type: working manuscript

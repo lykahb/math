@@ -1,5 +1,9 @@
 #import "../../../shared/preprint.typ": draft
-#show: draft.with("Recognizing a product of two separable permutations in subexponential time")
+#show: draft.with(
+  "Recognizing a product of two separable permutations in subexponential time",
+  "8 December 2026",
+  doi: "10.5281/zenodo.25023175",
+)
 
 *Abstract.* We decide whether a length-$n$ permutation is a product of two separable permutations in deterministic $2^(O(sqrt(n) log n))$ time and polynomial space. Direct enumeration tries $2^(Theta(n))$ possible first factors in the worst case. Matching the leaves of two factor trees in their common middle order yields a planar graph. We guess balanced cuts by their subtree intervals. Tracking each component’s letters and middle positions lets us assemble independent solutions into one middle order. The bound extends to two fixed sets of bounded-arity block rules.
 

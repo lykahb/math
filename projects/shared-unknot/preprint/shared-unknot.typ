@@ -1,5 +1,5 @@
 #import "../../../shared/preprint.typ": draft
-#show: draft.with("One unknot diagram for many crossing changes")
+#show: draft.with("One unknot diagram for many crossing changes", "8 December 2026")
 
 A single crossing change can turn an unknot diagram into a trefoil. A different crossing of the *same* diagram can give the figure-eight knot. How large must a diagram be to offer every knot in a prescribed family? For all sufficiently large $n$, there are $n$ rational knots, each individually attainable with exactly $n$ crossings, for which every shared diagram has $Omega(n^2)$ crossings. A connected sum of the individual preparations always uses at most $n^2$.
 
