@@ -29,6 +29,8 @@ Indeed, Coward and Lackenby's Corollary 6.6 counts connected *oriented link diag
 
 *Proof.* Write $a=log(2)/2$, so $log N_n=(a+o(1))n$. Take $D=floor(alpha n^2)$ and $k=n$. The diagram factor contributes $alpha log(48)n^2+O(1)$ to the log of the bound, and $log binom(D,n)<=n log(e D/n)=O(n log n)$. The denominator satisfies $binom(N_n,n)>=(N_n/n)^n$, by comparing corresponding factors in the product. The log probability is at most $(alpha log(48)-a+o(1))n^2$. Its leading coefficient is negative. The connected-sum construction supplies the matching upper bound. #h(1fr) $square$
 
+*Passage to long diagrams.* The Lean proof uses one-input, one-output tangle diagrams. Interpret its local moves by tangle isotopy fixing the boundary and close the two ends along the outside. Take unoriented link types as the target of this projection. A preparation isotopic to the straight strand has one component after closure, and switching a crossing preserves that component. Conversely, cut a regular arc beside the unbounded face of a plane knot diagram and present it by horizontal strips. Cutting and closing introduce no crossings. The closure correspondence identifies the long form of an unknot with the straight strand [6]. After switching, closure recovers the switched plane diagram regardless of the chosen arc. Thus each oriented plane diagram in the census supplies one list covering the outcomes of all its long presentations. No choice of cut arc contributes a factor to the count.
+
 #pagebreak()
 = Other family sizes and the explicit-family question
 
@@ -38,7 +40,7 @@ The proof selects families by counting. It leaves open the construction of $n$ e
 
 The four-crossing figure also has a finite check on its crossing assignments. Color the arcs modulo $p$ and impose the Fox relation $v+w=2u$ at each underpass, where $u$ colors the overstrand. For $p=3$ the trefoil, unknot and figure-eight panels have 9, 3 and 3 colorings, respectively. For $p=5$ the counts are 5, 5 and 25. The rational tangle calculation in §1 establishes the knot types. The coloring counts check the depicted switches and do not enter the asymptotic bound.
 
-The Lean supplement proves the probability estimate for every rational $alpha=a/b$ with $48^(2a)<2^b$. For every $t$, eventually at most a $2^(-t)$ fraction of the $n$-subsets have cost at most $floor(a n^2/b)$. Rational thresholds suffice by monotonicity. The formal diagrams are sequences of cups, caps and crossings. Lean proves that a switch is reversible and that stacking preparations adds their crossing counts and preserves their switch outcomes. The theorem takes the local moves, the interpretation as knot types, the growth of the pool, the unknotting crossings and the diagram census as inputs. The sources in §2 supply their knot-theoretic interpretation.
+The Lean supplement proves the probability estimate for every rational $alpha=a/b$ with $48^(2a)<2^b$. For every $t$, eventually at most a $2^(-t)$ fraction of the $n$-subsets have cost at most $floor(a n^2/b)$. Rational thresholds suffice by monotonicity. The formal diagrams are sequences of cups, caps and crossings. Lean proves that a switch is reversible and that stacking preparations adds their crossing counts and preserves their switch outcomes. The theorem takes the local moves, the interpretation as knot types, the growth of the pool, the unknotting crossings and the diagram census as inputs.
 
 *AI contribution.* OpenAI Codex assisted with the counting argument, source checks, figure, Lean formalization and drafting.
 
@@ -53,3 +55,5 @@ The Lean supplement proves the probability estimate for every rational $alpha=a/
 [4] D. McCoy. #link("https://arxiv.org/pdf/1312.1278#page=2")[Alternating knots with unknotting number one], Theorem 1.
 
 [5] A. Coward and M. Lackenby. #link("https://people.maths.ox.ac.uk/lackenby/rei09n11.pdf#page=22")[An upper bound on Reidemeister moves], introduction and Corollary 6.6.
+
+[6] M. Eisermann. #link("https://pnp.mathematik.uni-stuttgart.de/igt/eiserm/publications/chartriv.pdf#page=5")[Homological characterization of the unknot], §1.2.

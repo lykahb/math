@@ -46,6 +46,13 @@ sources:
   relationship: background
   type: article
   note: Corollary 6.6 supplies the upper bound on connected oriented diagrams with at most D crossings.
+- title: Homological characterization of the unknot
+  authors:
+  - Michael Eisermann
+  id: https://pnp.mathematik.uni-stuttgart.de/igt/eiserm/publications/chartriv.pdf
+  relationship: background
+  type: article
+  note: Section 1.2 identifies long and closed knot types under closure.
 related_formalizations: []
 status:
   scope: Finite coverage, the explicit finite quadratic bound, exponential growth versus the diagram count,
