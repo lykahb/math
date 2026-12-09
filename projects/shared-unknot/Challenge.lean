@@ -19,8 +19,8 @@ theorem coverage_bound {α : Type} (diagrams families : List (List α)) (k D : N
     (distinct : families.Nodup) (size : ∀ f ∈ families, f.length = k)
     (served : ∀ f ∈ families, ∃ outcomes ∈ diagrams, f.Sublist outcomes)
     (budget : ∀ outcomes ∈ diagrams, outcomes.length ≤ D)
-    (diagramCount : diagrams.length ≤ 48^(D+1)) :
-    families.length ≤ 48^(D+1) * choose D k := by
+    (diagramCount : diagrams.length ≤ 24^(D+1)) :
+    families.length ≤ 24^(D+1) * choose D k := by
   sorry
 
 /-- A quadratic obstruction for finite shared-preparation systems. Order all
@@ -30,7 +30,7 @@ theorem quadratic_obstruction {α : Type} (n : Nat) (hn : 24 ≤ n)
     (pool : List α) (distinct : pool.Nodup) (abundant : n * 2^(n/8) ≤ pool.length)
     (diagrams : List (List α))
     (budget : ∀ xs ∈ diagrams, xs.length ≤ (n/8)^2)
-    (diagramCount : diagrams.length ≤ 48^((n/8)^2+1)) :
+    (diagramCount : diagrams.length ≤ 24^((n/8)^2+1)) :
     ∃ family : List α, family.Sublist pool ∧ family.length = n ∧
       ∀ xs ∈ diagrams, ¬ family.Sublist xs := by
   sorry
@@ -53,7 +53,7 @@ theorem quadratic_shared_cost {Target Diagram : Type}
     (single : ∀ x ∈ pool, ∃ d, crossings d = n ∧ x ∈ outcomes d)
     (catalog : List Diagram) (small : ∀ d ∈ catalog, crossings d ≤ (n/8)^2)
     (complete : ∀ d, crossings d ≤ (n/8)^2 → d ∈ catalog)
-    (count : catalog.length ≤ 48^((n/8)^2+1)) :
+    (count : catalog.length ≤ 24^((n/8)^2+1)) :
     ∃ f : List Target, f.Nodup ∧ f.length = n ∧ f ⊆ pool ∧
       (∀ x ∈ f, ∃ d, crossings d = n ∧ x ∈ outcomes d) ∧
       (∀ d, serves (outcomes d) f → (n/8)^2 < crossings d) ∧
@@ -65,13 +65,13 @@ are strict at the rate boundary, so a subexponential prefactor is permitted. -/
 def SqrtTwoLowerGrowth (N : Nat → Nat) : Prop :=
   ∀ u v : Nat, u < 2^v → ∃ n₀, ∀ n ≥ n₀, u^n ≤ (N n)^(2*v)
 
-/-- For every rational threshold a/b below log(2)/(2 log(48)), the uniform
+/-- For every rational threshold a/b below log(2)/(2 log(24)), the uniform
 fraction of families covered by the counting bound tends to zero. A requested
 precision t bounds that fraction by 2^(-t), eventually in n. -/
 theorem sharp_counting_rate (N : Nat → Nat) (growth : SqrtTwoLowerGrowth N)
-    (a b : Nat) (hb : 0 < b) (rate : 48^(2*a) < 2^b) (t : Nat) :
+    (a b : Nat) (hb : 0 < b) (rate : 24^(2*a) < 2^b) (t : Nat) :
     ∃ n₀, ∀ n ≥ n₀, let D := a*n^2/b
-      2^t * (48^(D+1) * choose D n) ≤ choose (N n) n := by
+      2^t * (24^(D+1) * choose D n) ≤ choose (N n) n := by
   sorry
 
 /-- One horizontal strip of an unoriented Morse diagram. The strand counts on
@@ -159,11 +159,11 @@ theorem shared_diagram_threshold {Target : Type}
     (growth : SqrtTwoLowerGrowth (fun n => (pool n).length))
     (unknotting : ∀ n x, x ∈ pool n → ∃ d : Movie 1 1, d.crossings = n ∧
       project (Movie.classOf Move d) = x ∧ ∃ u ∈ d.switches, Movie.Isotopy Move u .id)
-    (diagramCount : ∀ D, ∃ reps : List (Movie 1 1), reps.length ≤ 48^(D+1) ∧
+    (diagramCount : ∀ D, ∃ reps : List (Movie 1 1), reps.length ≤ 24^(D+1) ∧
       (∀ d ∈ reps, d.crossings ≤ D) ∧
       ∀ p : Movie.Preparation Move, p.val.crossings ≤ D → ∃ d ∈ reps,
         targetOutcomes Move project p ⊆ d.switches.map (fun s => project (Movie.classOf Move s)))
-    (a b : Nat) (hb : 0 < b) (rate : 48^(2*a) < 2^b) (t : Nat) :
+    (a b : Nat) (hb : 0 < b) (rate : 24^(2*a) < 2^b) (t : Nat) :
     ∃ n₀, ∀ n ≥ n₀, n ≤ (pool n).length ∧
       (∀ x ∈ pool n, ∃ p : Movie.Preparation Move, p.val.crossings = n ∧
         x ∈ targetOutcomes Move project p) ∧

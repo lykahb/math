@@ -60,8 +60,8 @@ theorem coverage_bound {α : Type} (diagrams families : List (List α)) (k D : N
     (distinct : families.Nodup) (size : ∀ f ∈ families, f.length = k)
     (served : ∀ f ∈ families, ∃ outcomes ∈ diagrams, f.Sublist outcomes)
     (budget : ∀ outcomes ∈ diagrams, outcomes.length ≤ D)
-    (diagramCount : diagrams.length ≤ 48^(D+1)) :
-    families.length ≤ 48^(D+1) * choose D k := by
+    (diagramCount : diagrams.length ≤ 24^(D+1)) :
+    families.length ≤ 24^(D+1) * choose D k := by
   have subset : families ⊆ diagrams.flatMap (selections k) := by
     intro f hf
     obtain ⟨outcomes, hd, sub⟩ := served f hf
@@ -226,21 +226,21 @@ private theorem square_gap {u v : Nat} (hu : 0 < u) (lt : u < v) : u^2+1 < v^2 :
   u^2+1 < (u+1)^2 := by simp [Nat.pow_two, Nat.succ_mul, Nat.mul_succ]; omega
   _ ≤ v^2 := Nat.pow_le_pow_left lt _
 
-/-- For every rational threshold a/b below log(2)/(2 log(48)), the uniform
+/-- For every rational threshold a/b below log(2)/(2 log(24)), the uniform
 fraction of families covered by the counting bound tends to zero. A requested
 precision t bounds that fraction by 2^(-t), eventually in n. -/
 theorem sharp_counting_rate (N : Nat → Nat) (growth : SqrtTwoLowerGrowth N)
-    (a b : Nat) (hb : 0 < b) (rate : 48^(2*a) < 2^b) (t : Nat) :
+    (a b : Nat) (hb : 0 < b) (rate : 24^(2*a) < 2^b) (t : Nat) :
     ∃ n₀, ∀ n ≥ n₀, let D := a*n^2/b
-      2^t * (48^(D+1) * choose D n) ≤ choose (N n) n := by
+      2^t * (24^(D+1) * choose D n) ≤ choose (N n) n := by
   let e := 2*(2*b)
-  let g := 48^(2*(2*a))
+  let g := 24^(2*(2*a))
   have he : 0 < e := by dsimp [e]; omega
   have hg : 0 < g := Nat.pow_pos (by decide)
   have slack : g+1 < 2^(2*b) := by
-    have h := square_gap (Nat.pow_pos (by decide : 0 < 48) : 0 < 48^(2*a)) rate
+    have h := square_gap (Nat.pow_pos (by decide : 0 < 24) : 0 < 24^(2*a)) rate
     simpa [g, ← Nat.pow_mul, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using h
-  let c := 2^t*48
+  let c := 2^t*24
   obtain ⟨n₁, blocks⟩ := block_growth N g e ((c*(a+1))^e) (2*e) hg he
     (growth _ _ slack)
   refine ⟨max 1 n₁, fun n large => ?_⟩
@@ -258,20 +258,20 @@ theorem sharp_counting_rate (N : Nat → Nat) (growth : SqrtTwoLowerGrowth N)
   have powerBudget : D*e ≤ (2*(2*a))*(n*n) := by
     have h := Nat.mul_le_mul_left 4 db
     simpa [e, Nat.pow_two, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using h
-  have bounded : ((c*D)^n * 48^D)^e ≤ (q^n)^e := calc
-    _ = ((c*D)^e)^n * 48^(D*e) := by simp only [Nat.mul_pow, ← Nat.pow_mul, Nat.mul_comm n e]
-    _ ≤ ((c*D)^e)^n * 48^((2*(2*a))*(n*n)) :=
+  have bounded : ((c*D)^n * 24^D)^e ≤ (q^n)^e := calc
+    _ = ((c*D)^e)^n * 24^(D*e) := by simp only [Nat.mul_pow, ← Nat.pow_mul, Nat.mul_comm n e]
+    _ ≤ ((c*D)^e)^n * 24^((2*(2*a))*(n*n)) :=
       Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) powerBudget)
     _ = ((c*D)^e*g^n)^n := by rw [Nat.mul_pow ((c*D)^e) (g^n) n]; simp only [g, ← Nat.pow_mul, Nat.mul_assoc]
     _ ≤ (q^e)^n := Nat.pow_le_pow_left coeff _
     _ = _ := by rw [← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_comm e n]
-  change 2^t * (48^(D+1) * choose D n) ≤ choose (N n) n
+  change 2^t * (24^(D+1) * choose D n) ≤ choose (N n) n
   calc
-    _ ≤ 2^t * (48^(D+1) * D^n) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (choose_degree _ _))
-    _ = (c*D^n)*48^D := by dsimp [c]; rw [Nat.pow_succ]; ac_rfl
-    _ ≤ (c^n*D^n)*48^D := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+    _ ≤ 2^t * (24^(D+1) * D^n) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (choose_degree _ _))
+    _ = (c*D^n)*24^D := by dsimp [c]; rw [Nat.pow_succ]; ac_rfl
+    _ ≤ (c^n*D^n)*24^D := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
       (by simpa using Nat.pow_le_pow_right (n := c) (Nat.mul_pos (Nat.two_pow_pos t) (by decide)) hn))
-    _ = (c*D)^n*48^D := by rw [Nat.mul_pow c D n]
+    _ = (c*D)^n*24^D := by rw [Nat.mul_pow c D n]
     _ ≤ q^n := (Nat.pow_le_pow_iff_left (by omega : e ≠ 0)).mp bounded
     _ ≤ choose (n*q) n := choose_pool _ _
     _ ≤ _ := choose_mono n (Nat.mul_div_le ..)
@@ -283,7 +283,7 @@ theorem quadratic_obstruction {α : Type} (n : Nat) (hn : 24 ≤ n)
     (pool : List α) (distinct : pool.Nodup) (abundant : n * 2^(n/8) ≤ pool.length)
     (diagrams : List (List α))
     (budget : ∀ xs ∈ diagrams, xs.length ≤ (n/8)^2)
-    (diagramCount : diagrams.length ≤ 48^((n/8)^2+1)) :
+    (diagramCount : diagrams.length ≤ 24^((n/8)^2+1)) :
     ∃ family : List α, family.Sublist pool ∧ family.length = n ∧
       ∀ xs ∈ diagrams, ¬ family.Sublist xs := by
   classical
@@ -295,8 +295,8 @@ theorem quadratic_obstruction {α : Type} (n : Nat) (hn : 24 ≤ n)
     have h := Nat.mul_le_mul_left s (show 8*s ≤ n by dsimp [s]; omega)
     have eq : s*(8*s) = 8*D := by simp [D, Nat.pow_succ, Nat.mul_left_comm]
     omega
-  have capacity : 48^(D+1) * choose D n < choose pool.length n := calc
-    48^(D+1) * choose D n ≤ (2^6)^(D+1) * 2^D :=
+  have capacity : 24^(D+1) * choose D n < choose pool.length n := calc
+    24^(D+1) * choose D n ≤ (2^6)^(D+1) * 2^D :=
       Nat.mul_le_mul (Nat.pow_le_pow_left (by decide) _) (choose_power D n)
     _ = 2^(7*D+6) := by rw [← Nat.pow_mul, ← Nat.pow_add]; congr 1; omega
     _ < 2^(s*n) := Nat.pow_lt_pow_right (by decide) hpow
@@ -333,7 +333,7 @@ theorem quadratic_shared_cost_of_cover {Target Diagram : Type}
     (single : ∀ x ∈ pool, ∃ d, crossings d = n ∧ x ∈ outcomes d)
     (catalog : List (List Target)) (small : ∀ xs ∈ catalog, xs.length ≤ (n/8)^2)
     (complete : ∀ d, crossings d ≤ (n/8)^2 → ∃ xs ∈ catalog, outcomes d ⊆ xs)
-    (count : catalog.length ≤ 48^((n/8)^2+1)) :
+    (count : catalog.length ≤ 24^((n/8)^2+1)) :
     ∃ f : List Target, f.Nodup ∧ f.length = n ∧ f ⊆ pool ∧
       (∀ x ∈ f, ∃ d, crossings d = n ∧ x ∈ outcomes d) ∧
       (∀ d, serves (outcomes d) f → (n/8)^2 < crossings d) ∧
@@ -391,7 +391,7 @@ theorem quadratic_shared_cost {Target Diagram : Type}
     (single : ∀ x ∈ pool, ∃ d, crossings d = n ∧ x ∈ outcomes d)
     (catalog : List Diagram) (small : ∀ d ∈ catalog, crossings d ≤ (n/8)^2)
     (complete : ∀ d, crossings d ≤ (n/8)^2 → d ∈ catalog)
-    (count : catalog.length ≤ 48^((n/8)^2+1)) :
+    (count : catalog.length ≤ 24^((n/8)^2+1)) :
     ∃ f : List Target, f.Nodup ∧ f.length = n ∧ f ⊆ pool ∧
       (∀ x ∈ f, ∃ d, crossings d = n ∧ x ∈ outcomes d) ∧
       (∀ d, serves (outcomes d) f → (n/8)^2 < crossings d) ∧
@@ -417,7 +417,7 @@ theorem quadratic_movie_cost (Move : {a b : Nat} → Movie a b → Movie a b →
     (small : ∀ xs ∈ catalog, xs.length ≤ (n/8)^2)
     (cover : ∀ p : Movie.Preparation Move, p.val.crossings ≤ (n/8)^2 →
       ∃ xs ∈ catalog, Movie.outcomes Move p ⊆ xs)
-    (count : catalog.length ≤ 48^((n/8)^2+1)) :
+    (count : catalog.length ≤ 24^((n/8)^2+1)) :
     ∃ f : List (Movie.Class Move), f.Nodup ∧ f.length = n ∧ f ⊆ pool ∧
       (∀ x ∈ f, ∃ p : Movie.Preparation Move, p.val.crossings = n ∧ x ∈ Movie.outcomes Move p) ∧
       (∀ p : Movie.Preparation Move, serves (Movie.outcomes Move p) f → (n/8)^2 < p.val.crossings) ∧
@@ -455,8 +455,8 @@ private theorem diagram_coverage {Target : Type}
     (catalog : List (List Target)) (size : ∀ xs ∈ catalog, xs.length ≤ D)
     (cover : ∀ p : Movie.Preparation Move, p.val.crossings ≤ D →
       ∃ xs ∈ catalog, targetOutcomes Move project p ⊆ xs)
-    (count : catalog.length ≤ 48^(D+1)) :
-    cheapFamilyCount Move project pool k D ≤ 48^(D+1) * choose D k := by
+    (count : catalog.length ≤ 24^(D+1)) :
+    cheapFamilyCount Move project pool k D ≤ 24^(D+1) * choose D k := by
   classical
   let ordered := fun (xs : List Target) => pool.filter (fun x => decide (x ∈ xs))
   apply coverage_bound (catalog.map ordered) _ k D ((selections_distinct nd k).filter _)
@@ -506,11 +506,11 @@ theorem shared_diagram_threshold {Target : Type}
     (growth : SqrtTwoLowerGrowth (fun n => (pool n).length))
     (unknotting : ∀ n x, x ∈ pool n → ∃ d : Movie 1 1, d.crossings = n ∧
       project (Movie.classOf Move d) = x ∧ ∃ u ∈ d.switches, Movie.Isotopy Move u .id)
-    (diagramCount : ∀ D, ∃ reps : List (Movie 1 1), reps.length ≤ 48^(D+1) ∧
+    (diagramCount : ∀ D, ∃ reps : List (Movie 1 1), reps.length ≤ 24^(D+1) ∧
       (∀ d ∈ reps, d.crossings ≤ D) ∧
       ∀ p : Movie.Preparation Move, p.val.crossings ≤ D → ∃ d ∈ reps,
         targetOutcomes Move project p ⊆ d.switches.map (fun s => project (Movie.classOf Move s)))
-    (a b : Nat) (hb : 0 < b) (rate : 48^(2*a) < 2^b) (t : Nat) :
+    (a b : Nat) (hb : 0 < b) (rate : 24^(2*a) < 2^b) (t : Nat) :
     ∃ n₀, ∀ n ≥ n₀, n ≤ (pool n).length ∧
       (∀ x ∈ pool n, ∃ p : Movie.Preparation Move, p.val.crossings = n ∧
         x ∈ targetOutcomes Move project p) ∧

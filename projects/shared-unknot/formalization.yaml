@@ -2,7 +2,7 @@ version: v0.4
 project:
   name: A sharp counting threshold for shared crossing-change preparations
   description: For a pool with lower exponential growth rate √2, the fraction of n-families covered at any
-    rational threshold a/b satisfying 48^(2a) < 2^b tends to zero. In a Morse diagram presentation, every family
+    rational threshold a/b satisfying 24^(2a) < 2^b tends to zero. In a Morse diagram presentation, every family
     has a shared preparation with n squared crossings. The hypotheses specify the knot interpretation, pool
     growth, unknotting crossings and a bounded representative catalog.
   authors:
@@ -45,7 +45,7 @@ sources:
   id: https://people.maths.ox.ac.uk/lackenby/rei09n11.pdf
   relationship: background
   type: article
-  note: Corollary 6.6 supplies the upper bound on connected oriented diagrams with at most D crossings.
+  note: Theorem 6.5 supplies the upper bound on connected unoriented diagrams with at most D crossings.
 - title: Homological characterization of the unknot
   authors:
   - Michael Eisermann
@@ -117,7 +117,7 @@ alignment:
     module: Solution
     status: proved
     note: Proves the uniform-family counting bound tends to zero at every rational threshold below log(2)/(2
-      log(48)), assuming the integer formulation of the pool growth rate.
+      log(24)), assuming the integer formulation of the pool growth rate.
   - source: §2, shared-diagram theorem
     lean: SharedUnknot.shared_diagram_threshold
     module: Solution
