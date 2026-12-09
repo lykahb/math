@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 namespace Recognition
 
@@ -22,7 +26,7 @@ structure Matching (Letter Slot : Type) where
   read_place : ∀ x, read (place x) = x
   place_read : ∀ m, place (read m) = m
 
-private def untag {A B C : Type} {f : A → C} {g : B → C}
+def untag {A B C : Type} {f : A → C} {g : B → C}
     (k : ∀ c, {a // f a = c} → {b // g b = c}) (a : A) : B :=
   (k (f a) ⟨a, rfl⟩).val
 
@@ -48,5 +52,38 @@ def glue {Letter Slot Component : Type}
     unfold untag
     exact (untag_val (fun c => (localMatch c).place) _ _).trans
       (congrArg Subtype.val ((localMatch (region m)).place_read ⟨m, rfl⟩))
+
+/-- Fix the owner components after a set of cuts. Each retained task constrains
+the absolute positions of its letters jointly, in its fixed exterior order.
+A global feasible middle order exists exactly when every component is feasible.
+Lists can overlap between tasks, and the task predicates can encode both trees. -/
+theorem component_feasibility {Letter Slot Component Task : Type}
+    (owner : Letter → Component) (region : Slot → Component) (part : Task → Component)
+    (letters : (t : Task) → List {x // owner x = part t})
+    (accepts : Task → List Slot → Prop) :
+    (∃ M : Matching Letter Slot,
+      (∀ x, region (M.place x) = owner x) ∧
+      ∀ t, accepts t ((letters t).map fun x => M.place x.val)) ↔
+    (∀ c, ∃ M : Matching {x // owner x = c} {s // region s = c},
+      ∀ t (h : part t = c), accepts t ((letters t).map fun x =>
+        (M.place ⟨x.val, x.property.trans h⟩).val)) := by
+  constructor
+  · rintro ⟨M, preserves, valid⟩ c
+    let restricted : Matching {x // owner x = c} {s // region s = c} := {
+      place := fun x => ⟨M.place x, (preserves x).trans x.property⟩
+      read := fun s => ⟨M.read s, by rw [← preserves, M.place_read]; exact s.property⟩
+      read_place := fun x => Subtype.ext (M.read_place x)
+      place_read := fun s => Subtype.ext (M.place_read s) }
+    exact ⟨restricted, fun t _ => valid t⟩
+  · intro components
+    classical
+    let M := fun c => Classical.choose (components c)
+    refine ⟨glue owner region M, fun x => (M (owner x) |>.place ⟨x, rfl⟩).property, ?_⟩
+    intro t
+    have eq : ((letters t).map fun x => (glue owner region M).place x.val) =
+        ((letters t).map fun x => ((M (part t)).place x).val) :=
+      List.map_congr_left fun x _ => untag_val (fun c => (M c).place) _ x
+    rw [eq]
+    exact Classical.choose_spec (components (part t)) t rfl
 
 end Recognition

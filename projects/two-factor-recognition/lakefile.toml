@@ -1,6 +1,12 @@
 name = "two-factor-recognition"
-defaultTargets = ["ComponentGluing"]
+defaultTargets = ["ComponentGluing", "Challenge", "Solution"]
 
 [[lean_lib]]
 name = "ComponentGluing"
 srcDir = "lean"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,7 +1,13 @@
 name = "local-flips"
-defaultTargets = ["LocalFlips"]
+defaultTargets = ["LocalFlips", "Challenge", "Solution"]
 
 [[lean_lib]]
 name = "LocalFlips"
 srcDir = "lean"
-roots = ["Round", "RunGrid", "FourRuns", "Obstruction", "Deletion", "LocalClauses", "BoundaryCores", "BoundaryInflation", "BoundaryCounts", "OrdinaryCounts", "RunBox", "BoundaryPatterns", "PaperTheorems"]
+roots = ["Round", "RunGrid", "FourRuns", "Obstruction", "Deletion", "LocalClauses", "BoundaryCores", "BoundaryInflation", "BoundaryCounts", "OrdinaryCounts", "RunBox", "BoundaryPatterns", "PaperTheorems", "MiddleOrders", "ProjectedClause", "Core12Clauses", "Core12Certificate", "Core18Clauses", "Core20Clauses", "Core22Clauses", "Core18Certificate", "Core20Certificate", "Core22Certificate"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

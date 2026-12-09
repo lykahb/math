@@ -1,10 +1,14 @@
-import OrdinaryCounts
-import BoundaryPatterns
+module
+
+public import OrdinaryCounts
+public import BoundaryPatterns
+
+@[expose] public section
 
 /-! End-to-end enumeration in ordinary one-line notation. -/
 namespace LocalFlips
 
-private def valueBlock (v : Filling) (m : Nat) : Cell → List Nat
+def valueBlock (v : Filling) (m : Nat) : Cell → List Nat
   | .first => List.range' 1 v.first
   | .inner i => List.range' (start (widths v m) i) (v.weight (.inner i))
   | .last => List.range' (start (widths v m) (m+1)) v.last
@@ -96,7 +100,7 @@ private theorem oneLine_source (v : Filling) {m : Nat} (len : v.inner.length = m
   rw [total, ← List.range_eq_range', ← labels_identity] at h
   exact List.append_cancel_right (List.cons.inj h).2.symm
 
-private def fromBlocks (m : Nat) (f : Cell → List Nat) : Filling :=
+def fromBlocks (m : Nat) (f : Cell → List Nat) : Filling :=
   ⟨(f .first).length, (identityWord m).map (fun i => (f (.inner i)).length), (f .last).length⟩
 
 private theorem from_shape (m : Nat) (f : Cell → List Nat) : (fromBlocks m f).inner.length = m := by

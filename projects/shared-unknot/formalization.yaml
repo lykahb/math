@@ -1,0 +1,106 @@
+version: v0.4
+project:
+  name: Quadratic obstructions for finite families of crossing-change outcomes
+  description: A finite counting theorem bounds the number of k-families served by diagrams with at most
+    D outcomes each. If the target pool has at least n times 2 to the floor(n/8) elements and the diagram
+    count is at most 48 to the power D+1, some n-element family is missed at D = floor(n/8) squared for
+    n at least 24. Joining individual preparations gives an upper bound of n squared in the same model.
+    The application to rational knots uses published topological inputs.
+  authors:
+  - Borys Lykakh
+  license: MIT
+  responsible_maintainers:
+  - Borys Lykakh
+classification:
+  arxiv:
+  - math.GT
+  - math.CO
+  msc2020:
+  - 57K10
+  - 05A10
+sources:
+- title: One unknot diagram for many crossing changes
+  authors:
+  - Borys Lykakh
+  location: preprint/shared-unknot.pdf, §2
+  relationship: formalizes
+  type: working manuscript
+- title: Generating functions, Fibonacci numbers and rational knots
+  authors:
+  - Alexander Stoimenow
+  id: arXiv:math/0210174
+  relationship: background
+  type: article
+  note: Corollary 2.1 supplies the growth of the mirror-reduced pool at exactly n crossings.
+- title: Alternating knots with unknotting number one
+  authors:
+  - Duncan McCoy
+  id: arXiv:1312.1278
+  relationship: background
+  type: article
+  note: Theorem 1 supplies the individual preparations.
+- title: An upper bound on Reidemeister moves
+  authors:
+  - Alexander Coward
+  - Marc Lackenby
+  id: https://people.maths.ox.ac.uk/lackenby/rei09n11.pdf
+  relationship: background
+  type: article
+  note: Corollary 6.6 supplies the upper bound on connected oriented diagrams with at most D crossings.
+related_formalizations: []
+status:
+  scope: Finite coverage, a quadratic lower bound, and a shared witness with quadratic upper bound assuming
+    an additive-cost join that preserves outcomes. The manuscript supplies the topological interpretation
+    and high-probability bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 with its standard library, Python tangle drawing and Fox-coloring checks.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local Lean build on macOS
+    prompting_notes: The maintainer supplied the research question and source material, requested a proof
+      audit and directed preparation of the formal statements.
+  spend_usd: not tracked
+  notes: Borys Lykakh selected the research direction and is the responsible maintainer. Codex contributed
+    to the mathematical arguments, wrote code and Lean proofs, ran checks and drafted text.
+fidelity:
+  divergences: Target families and diagram outcomes are lists in a fixed common order. The lower bound
+    uses a weaker explicit constant and proves existence. The preparation theorem handles arbitrary outcome
+    order and multiplicity. The concrete interpretation by knot diagrams, connected sum, the cited topological
+    theorems and the sharper asymptotic probability estimate have written proofs.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: The preparation included a comparison of the formal statements against the manuscript and local
+    kernel checks. Independent mathematical peer review is unrecorded.
+alignment:
+  namespace: SharedUnknot
+  statements:
+  - source: §2, counting lemma, numerator
+    lean: SharedUnknot.coverage_bound
+    module: Solution
+    status: proved
+    note: Counts distinct covered k-families by enumerating k-sublists.
+  - source: §2, quadratic lower bound
+    lean: SharedUnknot.quadratic_obstruction
+    module: Solution
+    status: proved
+    note: Constructs the existence argument from explicit pool and diagram size assumptions for each n
+      ≥ 24. The chosen family is existential.
+  - source: §2, preparation bound and quadratic obstruction
+    lean: SharedUnknot.quadratic_shared_cost
+    module: Solution
+    status: proved
+    note: Combines individual cost-n witnesses with a subadditive join preserving all outcomes, and proves
+      that every witness for the same family costs more than floor(n/8) squared.

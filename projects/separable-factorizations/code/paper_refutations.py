@@ -1,4 +1,4 @@
-"""Regenerate the three small LRAT refutations used in the first paper."""
+"""Regenerate the three published refutations and the length-12 registry replay."""
 import argparse
 import json
 from pathlib import Path
@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from verify_obstruction import clauses_for
 
 
-CASES = ("18-mod19", "22", "20-three-runs")
+CASES = ("12", "18-mod19", "22", "20-three-runs")
 
 
 def refute(solver, clauses, variables, scratch):

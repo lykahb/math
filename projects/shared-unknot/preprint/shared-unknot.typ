@@ -38,6 +38,10 @@ The proof selects families by counting. It leaves open the construction of $n$ e
 
 The four-crossing figure also has a finite check on its crossing assignments. Color the arcs modulo $p$ and impose the Fox relation $v+w=2u$ at each underpass, where $u$ colors the overstrand. For $p=3$ the trefoil, unknot and figure-eight panels have 9, 3 and 3 colorings, respectively. For $p=5$ the counts are 5, 5 and 25. The rational tangle calculation in §1 establishes the knot types. The coloring counts check the depicted switches and do not enter the asymptotic bound.
 
+The Lean supplement proves the finite counting lemma and a quadratic consequence. For $n>=24$, a pool of at least $n 2^(floor(n/8))$ types contains an $n$-subset missed by every diagram with at most $floor(n/8)^2$ crossings, given the diagram and outcome bounds of §2. The exponential growth rate of the knot pool supplies this hypothesis for all sufficiently large $n$. Lean also constructs a shared witness of cost at most $n^2$ from individual witnesses and an outcome-preserving join. The knot interpretation and sharper probability estimate are proved in the text.
+
+*AI contribution.* OpenAI Codex assisted with the counting argument, source checks, figure, Lean formalization and drafting.
+
 = Sources
 
 [1] L. H. Kauffman and S. Lambropoulou. #link("https://homepages.math.uic.edu/~kauffman/IntellUnKnot.pdf")[Hard Unknots and Collapsing Tangles], §§2–3, Theorems 1–2 and Figure 14.

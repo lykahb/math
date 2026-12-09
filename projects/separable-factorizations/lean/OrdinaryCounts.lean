@@ -1,4 +1,8 @@
-import BoundaryCounts
+module
+
+public import BoundaryCounts
+
+@[expose] public section
 
 /-! Distinct failing multiplicities give distinct ordinary one-line words.
 The fixed initial 0 and terminal n+1 make even the optional endpoint runs
@@ -28,7 +32,7 @@ private theorem start_ne (hw : ∀ i, 0 < w i) {i j : Nat} (ne : i ≠ j) : star
 def writeBlocks (w : Nat → Nat) (labels : List Nat) :=
   labels.flatMap (fun i => List.range' (start w i) (w i))
 
-private def prefixLength (s : Nat) : List Nat → Nat
+def prefixLength (s : Nat) : List Nat → Nat
   | [] => 0
   | a :: as => if a = s then prefixLength (s+1) as + 1 else 0
 
@@ -40,7 +44,7 @@ private theorem prefix_range (k s : Nat) (z : List Nat) (stop : prefixLength (s+
     have hz : prefixLength (s+1+k) z = 0 := by simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using stop
     simp [List.range'_succ, prefixLength, ih _ hz]
 
-private def separated : List Nat → Bool
+def separated : List Nat → Bool
   | i :: j :: rest => decide (j ≠ i+1) && separated (j :: rest)
   | _ => true
 

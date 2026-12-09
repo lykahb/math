@@ -1,5 +1,9 @@
-import RunBox
-import BoundaryInflation
+module
+
+public import RunBox
+public import BoundaryInflation
+
+@[expose] public section
 
 /-! The relative forbidden-pattern theorem on two ordinary run-bounded orders. -/
 namespace LocalFlips
@@ -15,10 +19,10 @@ private theorem frame_flat (f : Cell → List α) (w : List Nat) :
     (frameLabels w).flatMap f = f .first ++ w.flatMap (fun i => f (.inner i)) ++ f .last := by
   simp [frameLabels, List.flatMap_map, List.append_assoc]
 
-private def colCoords (r c : Nat) :=
+def colCoords (r c : Nat) :=
   (List.finRange c).flatMap fun j => (List.finRange r).map fun i => (i,j)
 
-private def rowCoords (r c : Nat) :=
+def rowCoords (r c : Nat) :=
   (List.finRange r).flatMap fun i => (List.finRange c).map fun j => (i,j)
 
 private theorem col_flat {r c} (g : Fin r → Fin c → List Nat) :
@@ -29,11 +33,11 @@ private theorem row_flat {r c} (g : Fin r → Fin c → List Nat) :
     rowOrder g = (rowCoords r c).flatMap (fun ij => g ij.1 ij.2) := by
   simp [rowOrder, rowCoords, List.flatMap_assoc, List.flatMap_map]
 
-private def coord (r c m : Nat) [NeZero r] [NeZero c] (k : Cell) : Fin r × Fin c :=
+def coord (r c m : Nat) [NeZero r] [NeZero c] (k : Cell) : Fin r × Fin c :=
   let t := match k with | .first => 0 | .inner i => i | .last => m+1
   (Fin.ofNat r t, Fin.ofNat c (t/r))
 
-private def readCopy (f : Cell → List Nat) (z : Cell × Nat) := (f z.1)[z.2]?.getD 0
+def readCopy (f : Cell → List Nat) (z : Cell × Nat) := (f z.1)[z.2]?.getD 0
 
 private theorem read_block (f : Cell → List Nat) (k : Cell) :
     (copies (fun t => (f t).length) k).map (readCopy f) = f k := by
@@ -78,7 +82,7 @@ private theorem pull_selection {α : Type} [Inhabited α] (f : α → Nat) (u v 
   · rw [List.filterMap_map]; apply filterMap_congr_mem
     intro a ha; simp [retract a (uv.mem_iff.mpr ha)]
 
-private def pickCore : Cell × Nat → Option Nat
+def pickCore : Cell × Nat → Option Nat
   | (.inner x, 0) => some x
   | _ => none
 
@@ -116,7 +120,7 @@ private theorem grid_copy_orders {r c m : Nat} {p xs ys : List Nat}
 
 def cellWord (f : Cell → List Nat) (w : List Nat) := (frameLabels w).flatMap f
 
-private def key {r c} (m : Nat) (ij : Fin r × Fin c) : Cell :=
+def key {r c} (m : Nat) (ij : Fin r × Fin c) : Cell :=
   let t := ij.2.val * r + ij.1.val
   if t = 0 then .first else if t = m+1 then .last else .inner t
 
@@ -249,5 +253,21 @@ theorem four_five_index_three {xs ys : List Nat} (nx : xs.Nodup) (ny : ys.Nodup)
 
 #print axioms three_eight_index_three
 #print axioms four_five_index_three
+
+theorem three_eight_classification {xs ys : List Nat} (nx : xs.Nodup) (ny : ys.Nodup)
+    (ne : xs ≠ []) (box : HasRunBounds 3 8 xs ys) :
+    ThreeRound xs ys ∧ (¬ TwoRound xs ys ↔ Exhibits xs ys (identityWord 22) core22) := by
+  refine ⟨grid_upper nx ny ne box (coord 3 8 22) (by decide +kernel) (by decide +kernel)
+    core22_three, ?_⟩
+  rw [← weak_iff_two ne]
+  exact three_eight_pattern nx ny box
+
+theorem four_five_classification {xs ys : List Nat} (nx : xs.Nodup) (ny : ys.Nodup)
+    (ne : xs ≠ []) (box : HasRunBounds 4 5 xs ys) :
+    ThreeRound xs ys ∧ (¬ TwoRound xs ys ↔ Exhibits xs ys (identityWord 18) core18) := by
+  refine ⟨grid_upper nx ny ne box (coord 4 5 18) (by decide +kernel) (by decide +kernel)
+    core18_three, ?_⟩
+  rw [← weak_iff_two ne]
+  exact four_five_pattern nx ny box
 
 end LocalFlips

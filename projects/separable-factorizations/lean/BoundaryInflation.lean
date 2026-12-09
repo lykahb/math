@@ -1,5 +1,9 @@
-import BoundaryCores
-import RunGrid
+module
+
+public import BoundaryCores
+public import RunGrid
+
+@[expose] public section
 
 namespace LocalFlips
 
@@ -64,7 +68,7 @@ private theorem omit_empty (x : Nat) (f : Nat → List α) (zero : f x = []) (w 
   | nil => rfl
   | cons a w ih => by_cases ha : a = x <;> simp [ha, zero, ih]
 
-private def representative : Cell × Nat → List Nat
+def representative : Cell × Nat → List Nat
   | (.inner x, 0) => [x]
   | _ => []
 

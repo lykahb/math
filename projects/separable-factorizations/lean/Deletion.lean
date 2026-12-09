@@ -1,11 +1,15 @@
-import Obstruction
+module
+
+public import Obstruction
+
+@[expose] public section
 
 /-! The twelve deletion witnesses for multiplication by five modulo thirteen. -/
 namespace LocalFlips
 
 /-- Reconstruct a proposed tree from two orders. Soundness only needs the
 two endpoints of the returned tree to match the input. -/
-private def propose : Nat → List Nat → List Nat → Option Tree
+def propose : Nat → List Nat → List Nat → Option Tree
   | 0, _, _ => none
   | fuel + 1, xs, ys =>
     match xs with
@@ -41,7 +45,7 @@ theorem checkLeg_sound {xs ys : List Nat} (h : checkLeg xs ys = true) : OneRound
 
 -- The JSON lists deletions by position and standardizes the remaining labels.
 -- These words are indexed by the removed value and use the original labels.
-private def deletionMiddles : List (List Nat) := [
+def deletionMiddles : List (List Nat) := [
   [2, 3, 4, 12, 6, 11, 9, 7, 8, 10, 5],
   [1, 3, 6, 11, 8, 7, 10, 9, 12, 4, 5],
   [1, 2, 4, 7, 12, 9, 10, 8, 11, 6, 5],
@@ -55,7 +59,7 @@ private def deletionMiddles : List (List Nat) := [
   [1, 2, 10, 9, 12, 4, 7, 5, 6, 3, 8],
   [1, 2, 10, 4, 9, 7, 5, 6, 8, 3, 11]]
 
-private def witnessWorks (x : Nat) : Bool :=
+def witnessWorks (x : Nat) : Bool :=
   let mid := deletionMiddles[x - 1]?.getD []
   checkLeg ((identityWord 12).filter (· != x)) mid &&
     checkLeg mid (modThirteen.filter (· != x))

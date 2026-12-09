@@ -1,4 +1,8 @@
-import Round
+module
+
+public import Round
+
+@[expose] public section
 
 /-! Positive certificates for the two maximal run rectangles in Corollary 6. -/
 namespace LocalFlips

@@ -1,6 +1,6 @@
 # Recognition proof audit and reproduction
 
-Read the [paper](recognition.pdf) alongside its [Typst source](recognition.typ). All commands below start in `projects/two-factor-recognition/`. The scripts require Python 3.10 or newer. The project-relative symlink in `code/` reuses the Boolean solver, separability predicate and witness checker from the published sibling project. All inputs needed for replay are in the math repository.
+Read the [paper](recognition.pdf) alongside its [Typst source](recognition.typ). All commands below start in `projects/two-factor-recognition/`. The scripts require Python 3.10 or newer. The project-relative symlink in `code/` reuses the Boolean solver, separability predicate and witness checker from the published sibling project. The standalone Zenodo ZIP includes the verifier as a regular file.
 
 ## What was audited
 
@@ -26,7 +26,7 @@ python3 code/separator_search.py --force-cuts 2 4 1 3
 python3 code/grouping.py 6 2 4 7 1 5 3 --tree '[1,[2,[[3,4],[[5,6],7]]]]'
 ```
 
-The pinned Lean 4.36.0 build checks two lemmas. `Recognition.slot_component` proves that a slot has agreeing component owners if its owner cell contains a letter and each letter joins two tasks in the same component. `Recognition.glue` proves the bijection step. Given owners of letters and slots in a common component type, and inverse maps on each pair of fibers, it constructs global inverse maps and proves both inverse identities. Deriving cell support from the finite counts, tree substitution, planar balance and the running-time analysis are written proofs. The grouping example prints `null` because all 64 frontiers of that particular tree fail.
+The [registry statements](../Challenge.lean) give the two compared theorems. `Recognition.component_feasibility` restricts a global bijection to the owner fibers and glues feasible local bijections back into one absolute placement. The predicates on each task can inspect all its assigned slots. The underlying lemmas `slot_component` and `glue` check owner agreement from cell support and the two inverse identities. `Recognition.separator_time_bound` proves an explicit bound for every positive cost function satisfying the stated recurrence with base greater than the initial weight. Applying it with the smallest $h$ such that $N\le4^h$ gives an exponent of order $\sqrt N$. The construction of the partitions, tree substitution, weighted planar separator, the algorithm’s recurrence and its polynomial space bound have written proofs. The grouping example prints `null` because all 64 frontiers of that particular tree fail.
 
 ```sh
 audit=$(mktemp -d)

@@ -4,9 +4,9 @@ The [working paper](preprint/recognition.pdf) gives the deterministic separator 
 
 | Claim | Written proof | Other evidence or remaining question |
 | --- | --- | --- |
-| Named cuts can be pasted into two trees with one middle word | §§1–2, cut substitution and component gluing | [Lean](lean/ComponentGluing.lean) checks agreement of slot owners given cell support, and the union of component bijections. [Forced-cut oracle](code/check_gluing.py) tests the full decision on small prescribed spans. |
+| Named cuts can be pasted into two trees with one middle word | §§1–2, cut substitution and component gluing | [Lean](lean/ComponentGluing.lean) checks agreement of slot owners given cell support, and both directions of feasibility with arbitrary task predicates. [Forced-cut oracle](code/check_gluing.py) tests the full decision on small prescribed spans. |
 | A yes-certificate has a balanced refinement using at most six times the planar separator size in tree-edge cuts | §3, including ordinary leaf pairs and tasks consisting entirely of holes | Balance uses original vertices with weight $2u+h-1$. The solver checks weights on each guessed partition. |
-| Deterministic recognition in subexponential time and polynomial space | §4, worst-case recurrence with failed guesses and suspended depth-first frames | General correctness and asymptotics have a paper proof. [Reference search](code/separator_search.py) returns a Boolean. Witness recovery is described in §4. |
+| Deterministic recognition in subexponential time and polynomial space | §4, worst-case recurrence with failed guesses and suspended depth-first frames | Lean solves the stated integer time recurrence. Its algorithmic hypotheses, correctness and polynomial space have written proofs. [Reference search](code/separator_search.py) returns a Boolean. Witness recovery is described in §4. |
 | Two fixed sets of bounded-arity block rules admit the same recognition bound | §5, inverse rules on the target side and weighted planar separation | Written proof. The Python separator solver and its differential checks cover the binary separable rules. |
 | Allowed middle positions and minimum additive placement cost | §5, summing component optima and minimizing over guesses | Written corollary. Costs may have polynomial bit length. |
 | Polynomial recognition with a supplied binary or ternary grouping | §6, endpoint join criterion and backtracking | [Implementation](code/grouping.py) returns a middle word. [Differential checks](data/grouping-check.tsv) compare with explicit frontiers. |
@@ -16,3 +16,5 @@ The [working paper](preprint/recognition.pdf) gives the deterministic separator 
 The wider notes also propose a treewidth-table algorithm, grammar-intersection and incidence-treewidth consequences, and a smaller exponential cover by ternary groupings. The audited unrestricted proof uses the cut recursion directly. Those auxiliary arguments are outside this draft's proof audit.
 
 [Editable Typst source](preprint/recognition.typ) · [Reproduction and scope of formalization](preprint/README.md)
+
+[Registry statements](Challenge.lean) · [Scope and provenance](formalization.yaml)

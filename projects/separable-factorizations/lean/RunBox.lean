@@ -1,4 +1,8 @@
-import Round
+module
+
+public import Round
+
+@[expose] public section
 
 /-! A run in either order is a consecutive block whose letters form a subword
 of the opposite order. Empty blocks allow a bound on the number of runs. -/

@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Counting permutations that need a third separable factor
+  description: A permutation with at most three increasing runs and eight inverse runs needs three separable
+    factors exactly when it contains the order given by multiplication by 3 modulo 23. With run bounds
+    four and five the pattern is multiplication by 4 modulo 19. The numbers of such permutations of each
+    positive length n are the binomial coefficients C(n+1,23) and C(n+1,19), respectively.
+  authors:
+  - Borys Lykakh
+  license: MIT
+  responsible_maintainers:
+  - Borys Lykakh
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A05
+  - 05A15
+sources:
+- title: Counting permutations that need a third separable factor
+  authors:
+  - Borys Lykakh
+  id: doi:10.5281/zenodo.24955912
+  relationship: formalizes
+  type: preprint
+  note: Version 1.0, Theorem 1. The publication and its original supplement are CC BY 4.0.
+related_formalizations:
+- id: doi:10.5281/zenodo.24955912
+  relationship: builds-on
+  note: Ports the Lean development in the published supplement to modules and replaces native finite checks
+    with kernel-checkable proof terms.
+status:
+  scope: The entire classification and both ordinary length-by-length counts of Theorem 1. The separate
+    unrestricted census and its exhaustiveness have computational evidence in the supplement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0, standard library, CaDiCaL LRAT traces, and Python translation of projected
+      clauses and unit propagation into ordinary Lean proofs.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local Lean build on macOS
+    prompting_notes: The maintainer supplied the research question and source material, requested a proof
+      audit and directed preparation of the formal statements.
+  spend_usd: not tracked
+  notes: Borys Lykakh selected the research direction and is the responsible maintainer. Codex contributed
+    to the mathematical arguments, wrote code and Lean proofs, ran checks and drafted text. The prior
+    deposit describes earlier Codex work without identifying the model.
+fidelity:
+  divergences: OneRound uses ordered binary joins with optional swaps. The run-box definition permits
+    empty parts. The counting statement gives a duplicate-free exhaustive list. The fixed finite nonexistence
+    inputs are now replayed as kernel proof terms.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: The preparation included a comparison of the formal statements against the manuscript and local
+    kernel checks. Independent mathematical peer review is unrecorded.
+alignment:
+  namespace: LocalFlips
+  statements:
+  - source: Theorem 1, last column
+    lean: LocalFlips.run_box_counts
+    module: Solution
+    status: proved
+    note: Enumerates every ordinary word meeting each condition exactly once, including empty classes
+      at small positive lengths.
+  - source: Theorem 1, 3 by 8
+    lean: LocalFlips.three_eight_classification
+    module: BoundaryPatterns
+    status: proved
+    note: Every word in the box has a three-round witness. Failing two rounds is equivalent to exhibiting
+      the 22-letter pattern.
+  - source: Theorem 1, 4 by 5
+    lean: LocalFlips.four_five_classification
+    module: BoundaryPatterns
+    status: proved
+    note: The corresponding classification with the 18-letter pattern.

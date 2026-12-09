@@ -1,10 +1,17 @@
-import LocalClauses
-import Deletion
+module
+
+public import Core18Certificate
+public import Core20Certificate
+public import Core22Certificate
+public import LocalClauses
+public import Deletion
+
+@[expose] public section
 
 /-! Finite inputs for the relative-basis and counting theorems. -/
 namespace LocalFlips
 
-private def checkDeletions (xs ys : List Nat) (middles : List (List Nat)) : Bool :=
+def checkDeletions (xs ys : List Nat) (middles : List (List Nat)) : Bool :=
   xs.all fun x =>
     let m := middles[x - 1]?.getD []
     checkLeg (xs.filter (· != x)) m && checkLeg m (ys.filter (· != x))
@@ -21,7 +28,7 @@ theorem checkDeletions_sound {xs ys : List Nat} {middles : List (List Nat)}
 def modularCore (n multiplier : Nat) := (identityWord n).map fun i => (multiplier * i) % (n + 1)
 
 def core18 : List Nat := modularCore 18 4
-private def middles18 : List (List Nat) := [
+def middles18 : List (List Nat) := [
   [2, 3, 18, 6, 14, 10, 11, 7, 8, 9, 13, 12, 5, 16, 17, 15, 4],
   [1, 3, 5, 18, 6, 10, 9, 17, 13, 14, 12, 16, 15, 11, 7, 8, 4],
   [1, 2, 5, 9, 17, 13, 12, 16, 15, 14, 10, 11, 18, 7, 6, 8, 4],
@@ -40,11 +47,10 @@ private def middles18 : List (List Nat) := [
   [1, 2, 6, 5, 17, 13, 9, 8, 12, 10, 11, 7, 15, 14, 18, 3, 4],
   [1, 5, 9, 8, 16, 12, 11, 15, 13, 14, 10, 6, 7, 18, 3, 2, 4],
   [1, 2, 17, 13, 14, 3, 10, 11, 7, 6, 5, 9, 8, 4, 12, 16, 15]]
-private def formula18 := include_str "certificates/core18.cnf"
-private def trace18 := include_str "certificates/core18.lrat"
+def formula18 := include_str "certificates/core18.cnf"
+def trace18 := include_str "certificates/core18.lrat"
 theorem core18_excluded : ¬ TwoRound (identityWord 18) core18 := by
-  apply checkRefutation_sound (dimacs := formula18) (trace := trace18) (by decide)
-  native_decide
+  exact Certificate.Core18.excluded
 
 theorem core18_deletions : AllDeletions (identityWord 18) core18 := by
   apply checkDeletions_sound (middles := middles18)
@@ -57,7 +63,7 @@ theorem core18_three : ∃ a b, OneRound (identityWord 18) a ∧ OneRound a b �
 #print axioms core18_deletions
 
 def core22 : List Nat := modularCore 22 3
-private def middles22 : List (List Nat) := [
+def middles22 : List (List Nat) := [
   [2, 22, 5, 4, 7, 10, 13, 12, 15, 21, 18, 19, 16, 17, 20, 14, 11, 8, 9, 6, 3],
   [1, 4, 7, 10, 9, 12, 15, 21, 18, 17, 20, 19, 16, 13, 14, 11, 8, 22, 5, 6, 3],
   [6, 7, 1, 4, 2, 5, 8, 11, 10, 13, 16, 22, 19, 18, 21, 20, 17, 14, 15, 12, 9],
@@ -80,11 +86,10 @@ private def middles22 : List (List Nat) := [
   [1, 4, 7, 6, 9, 12, 21, 18, 15, 14, 17, 16, 13, 19, 10, 11, 8, 5, 22, 2, 3],
   [3, 4, 1, 2, 5, 8, 7, 10, 13, 22, 19, 16, 15, 18, 17, 14, 20, 11, 12, 9, 6],
   [1, 21, 4, 7, 6, 9, 12, 18, 15, 14, 17, 16, 13, 10, 11, 8, 5, 19, 2, 3, 20]]
-private def formula22 := include_str "certificates/core22.cnf"
-private def trace22 := include_str "certificates/core22.lrat"
+def formula22 := include_str "certificates/core22.cnf"
+def trace22 := include_str "certificates/core22.lrat"
 theorem core22_excluded : ¬ TwoRound (identityWord 22) core22 := by
-  apply checkRefutation_sound (dimacs := formula22) (trace := trace22) (by decide)
-  native_decide
+  exact Certificate.Core22.excluded
 
 theorem core22_deletions : AllDeletions (identityWord 22) core22 := by
   apply checkDeletions_sound (middles := middles22)
@@ -97,7 +102,7 @@ theorem core22_three : ∃ a b, OneRound (identityWord 22) a ∧ OneRound a b �
 #print axioms core22_deletions
 
 def core20 : List Nat := [4, 9, 14, 19, 2, 5, 7, 10, 12, 15, 17, 20, 1, 3, 6, 8, 11, 13, 16, 18]
-private def middles20 : List (List Nat) := [
+def middles20 : List (List Nat) := [
   [2, 5, 7, 9, 14, 19, 16, 18, 17, 15, 10, 12, 11, 13, 8, 6, 20, 3, 4],
   [1, 3, 6, 5, 7, 10, 12, 14, 19, 20, 15, 17, 16, 18, 13, 11, 8, 9, 4],
   [1, 6, 8, 11, 10, 12, 20, 15, 17, 16, 18, 13, 14, 19, 9, 7, 2, 5, 4],
@@ -118,11 +123,10 @@ private def middles20 : List (List Nat) := [
   [1, 17, 20, 19, 2, 5, 7, 9, 14, 15, 10, 12, 11, 13, 8, 6, 3, 4, 16],
   [1, 20, 17, 2, 5, 7, 9, 14, 15, 10, 12, 11, 13, 8, 6, 3, 4, 16, 18],
   [4, 9, 8, 11, 13, 16, 14, 15, 12, 10, 5, 7, 6, 3, 17, 1, 2, 19, 18]]
-private def formula20 := include_str "certificates/core20.cnf"
-private def trace20 := include_str "certificates/core20.lrat"
+def formula20 := include_str "certificates/core20.cnf"
+def trace20 := include_str "certificates/core20.lrat"
 theorem core20_excluded : ¬ TwoRound (identityWord 20) core20 := by
-  apply checkRefutation_sound (dimacs := formula20) (trace := trace20) (by decide)
-  native_decide
+  exact Certificate.Core20.excluded
 
 theorem core20_deletions : AllDeletions (identityWord 20) core20 := by
   apply checkDeletions_sound (middles := middles20)

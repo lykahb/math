@@ -1,9 +1,13 @@
-import Round
+module
+
+public import Round
+
+@[expose] public section
 
 namespace LocalFlips
 
 /-- Send selected letters to the front in order and the others to the back in reverse. -/
-private def gather (p : α → Bool) (xs : List α) : List α :=
+def gather (p : α → Bool) (xs : List α) : List α :=
   xs.filter p ++ (xs.filter (fun x => !(p x))).reverse
 
 private theorem gather_round {α : Type} (p : α → Bool) (xs : List α) :

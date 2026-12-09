@@ -1,4 +1,8 @@
-import BoundaryInflation
+module
+
+public import BoundaryInflation
+
+@[expose] public section
 
 namespace LocalFlips
 
@@ -15,8 +19,8 @@ def Filling.weight (v : Filling) : Cell → Nat
   | .inner i => v.inner[i-1]?.getD 0
   | .last => v.last
 
-private def addFirst (v : Filling) : Filling := {v with first := v.first + 1}
-private def addInner (v : Filling) : Filling := ⟨0, (v.first+1) :: v.inner, v.last⟩
+def addFirst (v : Filling) : Filling := {v with first := v.first + 1}
+def addInner (v : Filling) : Filling := ⟨0, (v.first+1) :: v.inner, v.last⟩
 
 /-- All length-n fillings of m interior cells with positive interior weights. -/
 def profiles : Nat → Nat → List Filling
@@ -68,7 +72,7 @@ theorem profiles_nodup (n m : Nat) : (profiles n m).Nodup := by
         obtain ⟨_, _, rfl⟩ := List.mem_map.mp hb
         simp [addFirst, addInner]
 
-private def valid (n m : Nat) (v : Filling) :=
+def valid (n m : Nat) (v : Filling) :=
   v.size = n ∧ v.inner.length = m ∧ ∀ a ∈ v.inner, a ≠ 0
 
 private theorem endpoints_mem (n : Nat) (v : Filling) :

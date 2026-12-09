@@ -12,4 +12,4 @@ Each project keeps its proofs, manuscript, computational tools, and data togethe
 
 Keep working notes and publication plans in the local, Git-ignored `research/` directory. Manuscripts and the artifacts needed to reproduce them belong under `projects/`.
 
-To rebuild the dated review supplement after typesetting the published paper, run `python3 projects/separable-factorizations/package_supplement.py` from this directory.
+[Registry projects and archive instructions](SUBMISSION.md) give the exact claim scope, configuration paths and replay commands for all three manuscripts. Build the three commit-pinned Zenodo supplements with `python3 tools/package_supplements.py`. Repository code and proofs are [MIT licensed](LICENSE). The original counting publication and dated supplement were released under [CC BY 4.0](https://doi.org/10.5281/zenodo.24955912).

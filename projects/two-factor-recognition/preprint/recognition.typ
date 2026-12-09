@@ -52,9 +52,8 @@ The factor $N<=4n$ can be absorbed by increasing $C$. Along a path the sum of sq
 
 Stream candidate cuts and visit children one at a time. At a given weight, at most $O(sqrt(N))$ cut-enumeration frames are suspended on one path. Summing down the recursion gives $O(sqrt(n))$ such frames plus $O(log n)$ component calls. Each needs at most polynomial storage for interval endpoints, owner maps, components and loop state. Base-case assignments and the polynomial separability test also fit. A table of previously solved subproblems is unnecessary. The code returns a decision. To recover the word, keep the component assignments of the current successful guess and discard them on backtracking. Their disjoint domains total at most $n$ per guess.
 
-*Audit conclusion.* The two necessary qualifications in the proof are that a cut restricts a witness realizing that cut and that component independence uses the partition of absolute slots as well as the letter graph. With these qualifications, the separator, time and space arguments above close. The companion Lean lemma proves that component bijections glue once the two partitions are given. Correctness of the recursive search and its complexity have written proofs. Polynomial-time unrestricted recognition remains unresolved here.
+A cut restricts a witness realizing that cut. Component independence needs a partition of absolute slots. Lean proves global feasibility from the component assignments and conversely, and bounds the time recurrence. Tree substitution, planar balance, the algorithm’s recurrence and its space bound have written proofs. Polynomial-time recognition remains open here.
 
-#pagebreak()
 = Factors with bounded-arity block rules
 
 Fix $d>=2$. A rule $sigma$ of arity $r$, with $2<=r<=d$, takes consecutive nonempty blocks $B_1, dots, B_r$ and outputs them in the order $B_(sigma(1)), dots, B_(sigma(r))$. A round over a rule set is a tree with single letters at its leaves and an allowed rule at each internal node. The two factors may have different rule sets. For example, the first factor can use the binary rules $12,21$, while the second also permits $2413$, sending $A B C D$ to $B D A C$.
@@ -71,7 +70,6 @@ Keep the owner-cell test. Omit the separability test on the order of the holes, 
 
 *Corollary (constraints on the middle order).* Each letter may have a list of allowed absolute slots and an integer cost for each allowed placement. For costs of polynomial bit length the same bounds suffice to minimize total cost or report infeasibility. Enforce the lists in the base assignments and charge each letter once. At a balanced guess, component optima add by Lemma 2. Take the least sum over feasible guesses. A globally optimal witness has a balanced refinement, so the recursion attains its cost.
 
-#pagebreak()
 = A supplied first grouping
 
 If the first tree is supplied, its clades (sets of descendant letters) give a different algorithm. Permit arbitrary orders of the children at binary and ternary nodes. All six orders at a ternary node have binary refinements. A word on any subset extends to a frontier of the tree iff the intersection with each clade is consecutive. Necessity follows from a tree frontier. For sufficiency, arrange the nonempty child blocks in their observed order, insert missing children arbitrarily, and recurse.
@@ -83,6 +81,8 @@ The clades are intervals in the first order. Target prefix counts for each clade
 *Comparison with prior work.* Choosing the first factor determines the second, whose separability can be tested in polynomial time. There are $S_(n-1)$ choices for the first factor, where $S_k$ is the large Schröder number [2], with exponential growth constant $3+2 sqrt(2)$. Bonnet et al. [3] give a linear-time factorization for permutations avoiding a fixed pattern. Their factor bound depends on that pattern. Here the input is arbitrary and the question is whether two factors suffice.
 
 *Finite checks.* For each of the 24 targets of length four, the whole-middle oracle enumerates all middle permutations, discarding either forbidden relative pattern 2413 or 3142 on either side. It tests whether each prescribed outer interval lands exactly on its prescribed middle span. For laminar guesses these tests suffice. Restricting a separable word inside a block gives a separable word, and keeping one representative per block gives a separable quotient. Grafting realizes every prescribed block. Across all 29 possible proper cuts per side, the oracle agrees with the search on 10,980 feasible and 9,204 infeasible guesses. A five-cut configuration with nesting and two hole-only roots agrees on four feasible and twenty infeasible targets. The reproduction guide includes a separate seeded recursion audit and checks for the supplied-grouping algorithm.
+
+*AI contribution.* OpenAI Codex assisted with the proofs, formalization, implementations, computational checks and drafting.
 
 *References.*
 

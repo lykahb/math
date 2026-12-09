@@ -1,6 +1,11 @@
-import Obstruction
-import Std.Tactic.BVDecide.LRAT.Checker
-import Std.Tactic.BVDecide.LRAT.Parser
+module
+
+import all Std.Sat.CNF.Sat
+public import Obstruction
+public import Std.Tactic.BVDecide.LRAT.Checker
+public import Std.Tactic.BVDecide.LRAT.Parser
+
+@[expose] public section
 
 /-! Validate an UNSAT certificate against the actual round relation. Every input
 clause is tested on the projection onto its own labels. The clause generator
@@ -8,11 +13,11 @@ can therefore be untrusted, and can discard any clauses before solving. -/
 namespace LocalFlips
 open Std.Sat Std.Tactic.BVDecide
 
-private def assignment (pairs : Array (Nat × Nat)) (m : List Nat) (v : Nat) : Bool :=
+def assignment (pairs : Array (Nat × Nat)) (m : List Nat) (v : Nat) : Bool :=
   let pair := pairs[v]?.getD (0, 0)
   (m.filter (fun z => z == pair.1 || z == pair.2)).head? == some pair.1
 
-private def support (pairs : Array (Nat × Nat)) (c : CNF.Clause Nat) : List Nat :=
+def support (pairs : Array (Nat × Nat)) (c : CNF.Clause Nat) : List Nat :=
   c.literals.flatMap fun lit =>
     let pair := pairs[lit.1]?.getD (0, 0)
     [pair.1, pair.2]
@@ -38,11 +43,11 @@ private theorem assignment_restrict (pairs : Array (Nat × Nat)) (m : List Nat)
     · simp [za, zb]
   exact congrArg (fun w : List Nat => w.head? == some pair.1) filters
 
-private def pairsOf (n : Nat) : Array (Nat × Nat) :=
+def pairsOf (n : Nat) : Array (Nat × Nat) :=
   ((identityWord n).flatMap fun a =>
     ((identityWord n).filter (a < ·)).map (a, ·)).toArray
 
-private def clauseCheck (xs ys : List Nat) (pairs : Array (Nat × Nat)) (c : CNF.Clause Nat) :=
+def clauseCheck (xs ys : List Nat) (pairs : Array (Nat × Nat)) (c : CNF.Clause Nat) :=
   let select := (support pairs c).contains
   allMiddles (xs.filter select) (ys.filter select) fun m => c.eval (assignment pairs m)
 
@@ -56,7 +61,7 @@ private theorem eval_of_check {xs ys m : List Nat} (nd : xs.Nodup)
 
 /-- The reader only constructs data. Both semantic validity and UNSAT are checked
 on the very same resulting formula. Variables in DIMACS are one-based. -/
-private def readFormula (s : String) : CNF Nat := Id.run do
+def readFormula (s : String) : CNF Nat := Id.run do
   let mut clauses := #[]
   for line in s.splitOn "\n" do
     if line.startsWith "p " || line.isEmpty then continue
