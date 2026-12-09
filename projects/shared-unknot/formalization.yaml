@@ -1,11 +1,10 @@
 version: v0.4
 project:
-  name: Quadratic obstructions for finite families of crossing-change outcomes
-  description: A finite counting theorem bounds the number of k-families served by diagrams with at most
-    D outcomes each. If the target pool has at least n times 2 to the floor(n/8) elements and the diagram
-    count is at most 48 to the power D+1, some n-element family is missed at D = floor(n/8) squared for
-    n at least 24. Joining individual preparations gives an upper bound of n squared in the same model.
-    The application to rational knots uses published topological inputs.
+  name: A sharp counting threshold for shared crossing-change preparations
+  description: For a pool with lower exponential growth rate √2, the fraction of n-families covered at any
+    rational threshold a/b satisfying 48^(2a) < 2^b tends to zero. In a Morse diagram presentation, every family
+    has a shared preparation with n squared crossings. The hypotheses specify the knot interpretation, pool
+    growth, unknotting crossings and a bounded representative catalog.
   authors:
   - Borys Lykakh
   license: MIT
@@ -49,9 +48,9 @@ sources:
   note: Corollary 6.6 supplies the upper bound on connected oriented diagrams with at most D crossings.
 related_formalizations: []
 status:
-  scope: Finite coverage, a quadratic lower bound, and a shared witness with quadratic upper bound assuming
-    an additive-cost join that preserves outcomes. The manuscript supplies the topological interpretation
-    and high-probability bound.
+  scope: Finite coverage, the explicit finite quadratic bound, exponential growth versus the diagram count,
+    and the sharp limiting estimate and connected-sum construction for projected Morse diagram classes under
+    the stated topological inputs.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -64,26 +63,28 @@ automation:
     models:
     - GPT-6
     framework: OpenAI Codex
-    tool_setup: Lean 4.36.0 with its standard library, Python tangle drawing and Fox-coloring checks.
+    tool_setup: Lean 4.36.0 and Std, Morse diagrams with typed strips, exact integer estimates and Python Fox-coloring
+      checks.
     cost:
       wall_time: not tracked
       spend_usd: not tracked
       hardware: local Lean build on macOS
-    prompting_notes: The maintainer supplied the research question and source material, requested a proof
-      audit and directed preparation of the formal statements.
+    prompting_notes: The maintainer supplied the research question and source material, requested a proof audit
+      and directed preparation of the formal statements.
   spend_usd: not tracked
   notes: Borys Lykakh selected the research direction and is the responsible maintainer. Codex contributed
     to the mathematical arguments, wrote code and Lean proofs, ran checks and drafted text.
 fidelity:
-  divergences: Target families and diagram outcomes are lists in a fixed common order. The lower bound
-    uses a weaker explicit constant and proves existence. The preparation theorem handles arbitrary outcome
-    order and multiplicity. The concrete interpretation by knot diagrams, connected sum, the cited topological
-    theorems and the sharper asymptotic probability estimate have written proofs.
+  divergences: The sharp theorem treats rational thresholds and bounds the covered fraction by every dyadic
+    precision eventually. Rational approximation gives every real threshold in the paper. The local move relation
+    and the projection to knot types are parameters. Relating movie classes to unoriented knots and instantiating
+    the Stoimenow, McCoy and Coward–Lackenby results have written justifications. The target pool uses one
+    representative per mirror class.
 review:
   status: self-assessed
   reviewers: []
-  notes: The preparation included a comparison of the formal statements against the manuscript and local
-    kernel checks. Independent mathematical peer review is unrecorded.
+  notes: The preparation included a comparison of the formal statements against the manuscript and local kernel
+    checks. Independent mathematical peer review is unrecorded.
 alignment:
   namespace: SharedUnknot
   statements:
@@ -96,11 +97,24 @@ alignment:
     lean: SharedUnknot.quadratic_obstruction
     module: Solution
     status: proved
-    note: Constructs the existence argument from explicit pool and diagram size assumptions for each n
-      ≥ 24. The chosen family is existential.
+    note: Constructs the existence argument from explicit pool and diagram size assumptions for each n ≥ 24.
+      The chosen family is existential.
   - source: §2, preparation bound and quadratic obstruction
     lean: SharedUnknot.quadratic_shared_cost
     module: Solution
     status: proved
     note: Combines individual cost-n witnesses with a subadditive join preserving all outcomes, and proves
       that every witness for the same family costs more than floor(n/8) squared.
+  - source: §2, probability estimate
+    lean: SharedUnknot.sharp_counting_rate
+    module: Solution
+    status: proved
+    note: Proves the uniform-family counting bound tends to zero at every rational threshold below log(2)/(2
+      log(48)), assuming the integer formulation of the pool growth rate.
+  - source: §2, shared-diagram theorem
+    lean: SharedUnknot.shared_diagram_threshold
+    module: Solution
+    status: proved
+    note: Reverses an unknotting crossing, constructs a shared preparation with exactly n squared crossings,
+      and bounds the fraction served below the chosen threshold. The move relation, projection, individual
+      diagrams and enumeration hypotheses appear in the statement.

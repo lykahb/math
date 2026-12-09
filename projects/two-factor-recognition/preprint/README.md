@@ -22,11 +22,16 @@ Section 5 proves the bound for two fixed sets of block permutations of arity at 
 
 ```sh
 lake build
+lake env lean code/check_lean_search.lean
 python3 code/separator_search.py --force-cuts 2 4 1 3
 python3 code/grouping.py 6 2 4 7 1 5 3 --tree '[1,[2,[[3,4],[[5,6],7]]]]'
 ```
 
-The [registry statements](../Challenge.lean) give the two compared theorems. `Recognition.component_feasibility` restricts a global bijection to the owner fibers and glues feasible local bijections back into one absolute placement. The predicates on each task can inspect all its assigned slots. The underlying lemmas `slot_component` and `glue` check owner agreement from cell support and the two inverse identities. `Recognition.separator_time_bound` proves an explicit bound for every positive cost function satisfying the stated recurrence with base greater than the initial weight. Applying it with the smallest $h$ such that $N\le4^h$ gives an exponent of order $\sqrt N$. The construction of the partitions, tree substitution, weighted planar separator, the algorithm’s recurrence and its polynomial space bound have written proofs. The grouping example prints `null` because all 64 frontiers of that particular tree fail.
+The [five registry statements](../Challenge.lean) include the executable binary search. `recognize_sound` yields two factor trees for the same middle word. `recognize_two_factors` assumes that each feasible large descendant admits a feasible balanced cut sequence. `root_search_bounds` bounds the full prefix traversal and peak live control frames for the concrete recursion. The original owner-fiber theorem and integer recurrence are also compared.
+
+The Lean variant assigns letters to absolute slots. A task inspects only its free slots. Connected components of tasks sharing a slot therefore have independent assignments. On a witness, shared slots identify the same matched leaves as shared letters. The search tests local candidate letters, enumerates contracted cuts on the two frontiers, and stops at a balanced partition. The proof covers nested cuts, independent hole identities and components with no ordinary leaves. The Python solver uses the letter-owner graph and its cell test. The [Lean cross-check](../code/check_lean_search.lean) exercises the binary variant against whole-word and direct task enumeration.
+
+The remaining geometric step is to construct the residual planar certificate of each feasible large descendant and turn its separator into a sequence of at most $6(\lfloor\sqrt{8N}\rfloor+1)$ enumerated cuts whose components all weigh at most $\lfloor 2N/3\rfloor$. Lean checks the real vertex count, the enumeration of every proper witness edge and conservation of task weight. From a supplied vertex separator it checks the six-cuts-per-vertex bound and the surviving color sizes. It also checks that balanced colors of the cut fragments imply acceptance by the computed component test, including isolated hole-only tasks. Instantiating these lemmas on the embedded witness and realizing all named cuts together remain open in Lean. [Certificate balance](../lean/CertificateBalance.lean) For the bit-cost bound in §4, encode the input letters by consecutive ranks so the enumerated alphabet has size at most the input length plus one. Then each prefix operation and constant-weight base call costs polynomial time in the input length. The bounded-arity extension and placement corollary have written proofs. The grouping example prints `null` because all 64 frontiers of that tree fail.
 
 ```sh
 audit=$(mktemp -d)

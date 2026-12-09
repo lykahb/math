@@ -6,6 +6,34 @@ name = "ComponentGluing"
 srcDir = "lean"
 
 [[lean_lib]]
+name = "FactorTree"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "FrontierSearch"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "CutTask"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "SeparatorSearch"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "TimeRecurrence"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "SearchBounds"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "CertificateBalance"
+srcDir = "lean"
+
+[[lean_lib]]
 name = "Challenge"
 
 [[lean_lib]]

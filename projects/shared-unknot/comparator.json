@@ -4,9 +4,13 @@
   "theorem_names": [
     "SharedUnknot.coverage_bound",
     "SharedUnknot.quadratic_obstruction",
-    "SharedUnknot.quadratic_shared_cost"
+    "SharedUnknot.quadratic_shared_cost",
+    "SharedUnknot.sharp_counting_rate",
+    "SharedUnknot.shared_diagram_threshold"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "SharedUnknot.cheapFamilyCount"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

@@ -5,8 +5,8 @@ Use one public commit of [lykahb/math](https://github.com/lykahb/math) for all t
 | Selected project | Comparator path (relative to repository root) | Proposed registry scope |
 | --- | --- | --- |
 | [projects/separable-factorizations](projects/separable-factorizations/) | `projects/separable-factorizations/comparator.json` | Theorem 1 in full. Both pattern characterizations, the three-factor upper bounds in both boxes, and the binomial counts. |
-| [projects/two-factor-recognition](projects/two-factor-recognition/) | `projects/two-factor-recognition/comparator.json` | Global feasibility after partitioning the absolute middle slots, and the solution to the integer search recurrence. Hold a submission under the manuscript title for an end-to-end proof about recognition. |
-| [projects/shared-unknot](projects/shared-unknot/) | `projects/shared-unknot/comparator.json` | Counting and quadratic shared cost in an abstract preparation system under explicit hypotheses. The knot-theoretic application and high-probability estimate have written proofs. |
+| [projects/two-factor-recognition](projects/two-factor-recognition/) | `projects/two-factor-recognition/comparator.json` | Executable binary recognition. Soundness, completeness conditional on a balanced refinement, and explicit work and stack bounds. Unconditional completeness still requires the planar construction. |
+| [projects/shared-unknot](projects/shared-unknot/) | `projects/shared-unknot/comparator.json` | Sharp counting threshold and quadratic shared preparation for Morse diagrams under the stated knot-pool and diagram-census hypotheses. The topological interpretation has a written proof. |
 
 The metadata path in each row is the selected project followed by `/formalization.yaml`. Use the full output of `git rev-parse HEAD` for the revision after making that commit public. The formalization metadata records Borys Lykakh as author and responsible maintainer, describes Codex's contributions, and maps each compared declaration to its source. [Submission instructions](https://palomar-registry.org/how-to-submit)
 

@@ -3,9 +3,16 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Recognition.component_feasibility",
-    "Recognition.separator_time_bound"
+    "Recognition.separator_time_bound",
+    "Recognition.CutTask.recognize_sound",
+    "Recognition.CutTask.recognize_two_factors",
+    "Recognition.CutTask.root_search_bounds"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "Recognition.CutTask.recognize",
+    "Recognition.CutTask.searchWork",
+    "Recognition.CutTask.searchFrames"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

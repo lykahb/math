@@ -1,10 +1,10 @@
 version: v0.4
 project:
-  name: Gluing assignments and bounding the separator recurrence for two-factor recognition
-  description: After cuts on two factor trees, independent component solutions determine one global bijection
-    between letters and absolute middle slots, preserving every task predicate, and conversely. For the
-    proposed recognition search we also solve the integer recurrence with up to N children of weight at
-    most floor(2N/3) per guess. The formal bound applies to any positive cost function obeying this recurrence.
+  name: Separator search for two separable factors under a balanced-refinement hypothesis
+  description: An accepting run gives two factor trees with the same middle word. Every feasible instance is
+    accepted assuming the stated balanced-refinement property for its descendants. Independent of this hypothesis,
+    the number of visited cut prefixes admits a square-root exponent, the depth-first control stack has polynomial
+    height, and the alternatives at a node occupy polynomially many task and token records.
   authors:
   - Borys Lykakh
   license: MIT
@@ -34,9 +34,8 @@ sources:
   note: The manuscript uses the planar separator theorem to obtain the recurrence.
 related_formalizations: []
 status:
-  scope: The component feasibility equivalence and integer running-time recurrence. The executable recognizer,
-    tree substitution, planar refinement, and the derivation of the time and space costs have written
-    arguments.
+  scope: The binary finite-alphabet recognizer, absolute-slot gluing, cuts and substitution, correctness relative
+    to balanced refinements, and explicit structural work and stack bounds.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -49,26 +48,27 @@ automation:
     models:
     - GPT-6
     framework: OpenAI Codex
-    tool_setup: Lean 4.36.0 with its standard library, Python differential checks and enumeration of middle
-      orders.
+    tool_setup: Lean 4.36.0 and Std, Lean whole-word and task checks, Python enumeration and forced-cut checks.
     cost:
       wall_time: not tracked
       spend_usd: not tracked
       hardware: local Lean build on macOS
-    prompting_notes: The maintainer supplied the research question and source material, requested a proof
-      audit and directed preparation of the formal statements.
+    prompting_notes: The maintainer supplied the research question and source material, requested a proof audit
+      and directed preparation of the formal statements.
   spend_usd: not tracked
   notes: Borys Lykakh selected the research direction and is the responsible maintainer. Codex contributed
     to the mathematical arguments, wrote code and Lean proofs, ran checks and drafted text.
 fidelity:
-  divergences: The gluing theorem takes the common owner partitions as inputs. The time theorem takes
-    the recurrence as a hypothesis and uses b greater than the initial weight. The full bounded-arity
-    and separable recognition algorithms and their polynomial space bound are outside these Lean declarations.
+  divergences: Lean joins tasks sharing a free absolute slot. On a witness this is the same matching as the
+    letter matching in the paper. HasSeparators is an explicit hypothesis for completeness. Constructing the
+    planar witness graph and converting a planar vertex separator into a simultaneous sequence of balanced
+    legal cuts are written arguments. Work counts cut prefixes and base calls, and space counts live search
+    frames and token records. Bit costs, bounded arity and minimum cost have written proofs.
 review:
   status: self-assessed
   reviewers: []
-  notes: The preparation included a comparison of the formal statements against the manuscript and local
-    kernel checks. Independent mathematical peer review is unrecorded.
+  notes: The preparation included a comparison of the formal statements against the manuscript and local kernel
+    checks. Independent mathematical peer review is unrecorded.
 alignment:
   namespace: Recognition
   statements:
@@ -76,11 +76,28 @@ alignment:
     lean: Recognition.component_feasibility
     module: ComponentGluing
     status: proved
-    note: Bijections restrict and glue even when retained tasks have overlapping letter lists or empty
-      lists.
+    note: Bijections restrict and glue even when retained tasks have overlapping letter lists or empty lists.
   - source: §4.1, time recurrence
     lean: Recognition.separator_time_bound
-    module: Solution
+    module: TimeRecurrence
     status: proved
     note: For N ≤ 4^h the explicit exponent is A + 16(C+1)2^h. The least qualifying h gives the square-root
       exponent.
+  - source: §§1–4, soundness
+    lean: Recognition.CutTask.recognize_sound
+    module: SeparatorSearch
+    status: proved
+    note: Acceptance by the executable cut search produces two actual binary factor trees with matching middle
+      frontiers.
+  - source: §§3–4, completeness
+    lean: Recognition.CutTask.recognize_two_factors
+    module: SeparatorSearch
+    status: proved
+    note: HasSeparators requires a still-feasible balanced sequence within the cut budget in every feasible
+      large descendant. It is the remaining geometric obligation.
+  - source: §4.1, work and space
+    lean: Recognition.CutTask.root_search_bounds
+    module: SearchBounds
+    status: proved
+    note: For N = 4n − 2, bounds the full prefix traversal by (N+2)^(3872(⌊√N⌋+1)) and live control frames
+      by (N+2)(24(⌊√N⌋+1)+2). No separator hypothesis enters these bounds.

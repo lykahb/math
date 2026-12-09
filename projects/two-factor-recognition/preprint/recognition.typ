@@ -52,7 +52,7 @@ The factor $N<=4n$ can be absorbed by increasing $C$. Along a path the sum of sq
 
 Stream candidate cuts and visit children one at a time. At a given weight, at most $O(sqrt(N))$ cut-enumeration frames are suspended on one path. Summing down the recursion gives $O(sqrt(n))$ such frames plus $O(log n)$ component calls. Each needs at most polynomial storage for interval endpoints, owner maps, components and loop state. Base-case assignments and the polynomial separability test also fit. A table of previously solved subproblems is unnecessary. The code returns a decision. To recover the word, keep the component assignments of the current successful guess and discard them on backtracking. Their disjoint domains total at most $n$ per guess.
 
-A cut restricts a witness realizing that cut. Component independence needs a partition of absolute slots. Lean proves global feasibility from the component assignments and conversely, and bounds the time recurrence. Tree substitution, planar balance, the algorithm’s recurrence and its space bound have written proofs. Polynomial-time recognition remains open here.
+Lean assigns a letter to each absolute slot. Each task inspects only its free slots, so components joined by shared slots can combine their assignments. On a witness, matching by slot is matching by letter. Lean checks restriction, grafting, gluing, the small solver and soundness of the recursive search. It bounds prefix visits and live search frames. Completeness assumes the balanced refinement proved in §3. The costs of individual operations have written proofs. Polynomial-time recognition remains open here.
 
 = Factors with bounded-arity block rules
 
