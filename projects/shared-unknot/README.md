@@ -1,4 +1,4 @@
-# One unknot diagram for many crossing changes
+# Shared unknot diagrams can require quadratically many crossings
 
 A shared preparation fixes one diagram of the unknot, including every overpass. Each target gets one switch starting from that diagram. The [working paper](preprint/shared-unknot.pdf) develops the question from the [four-crossing example](preprint/figures/four-crossings.svg) to a quadratic worst-case bound. The starting note was `research/shared-unknot.md` in the read-only knot-theory checkout.
 

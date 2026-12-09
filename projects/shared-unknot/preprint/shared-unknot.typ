@@ -1,6 +1,6 @@
 #import "../../../shared/preprint.typ": draft
 #show: draft.with(
-  "One unknot diagram for many crossing changes",
+  "Shared unknot diagrams can require quadratically many crossings",
   "8 December 2026",
   doi: "10.5281/zenodo.25024095",
 )

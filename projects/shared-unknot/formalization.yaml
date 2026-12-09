@@ -18,7 +18,7 @@ classification:
   - 57K10
   - 05A10
 sources:
-- title: One unknot diagram for many crossing changes
+- title: Shared unknot diagrams can require quadratically many crossings
   authors:
   - Borys Lykakh
   location: preprint/shared-unknot.pdf, §2
